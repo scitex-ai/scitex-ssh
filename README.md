@@ -353,10 +353,10 @@ the umbrella with `pip install scitex[ssh]` to use as
 `scitex.ssh` (Python) or `scitex ssh ...` (CLI), or via
 `pip install scitex-ssh[all]` for standalone use with MCP support.
 
-SciTeX follows the Four Freedoms for Research below, inspired by
+SciTeX follows the Four Freedoms for Scientific Research below, inspired by
 [the Free Software Definition](https://www.gnu.org/philosophy/free-sw.en.html):
 
->Four Freedoms for Research
+>Four Freedoms for Scientific Research
 >
 >0. The freedom to **run** your research anywhere — your machine, your terms.
 >1. The freedom to **study** how every step works — from raw data to final manuscript.
