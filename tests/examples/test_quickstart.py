@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# File: /home/ywatanabe/proj/scitex-ssh/tests/examples/test_quickstart.py
 
 """Smoke test for examples/quickstart.py.
 

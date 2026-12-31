@@ -5,15 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>scitex_ssh._primitives &mdash; SciTeX SSH v1.0.1</title>
+  <title>scitex_ssh._primitives &mdash; SciTeX SSH v1.3.0</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=292eb321"></script>
+      <script src="../../_static/documentation_options.js?v=96647119"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -80,6 +81,17 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../api/scitex_ssh.html">scitex_ssh</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.PolicyError"><code class="docutils literal notranslate"><span class="pre">PolicyError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.ProbeResult"><code class="docutils literal notranslate"><span class="pre">ProbeResult</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.ProbeResult.reachable"><code class="docutils literal notranslate"><span class="pre">ProbeResult.reachable</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.ProbeResult.capabilities"><code class="docutils literal notranslate"><span class="pre">ProbeResult.capabilities</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.ProbeResult.returncode"><code class="docutils literal notranslate"><span class="pre">ProbeResult.returncode</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.ProbeResult.stdout"><code class="docutils literal notranslate"><span class="pre">ProbeResult.stdout</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.ProbeResult.stderr"><code class="docutils literal notranslate"><span class="pre">ProbeResult.stderr</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.ProbeResult.ok"><code class="docutils literal notranslate"><span class="pre">ProbeResult.ok</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.ProbeResult.has"><code class="docutils literal notranslate"><span class="pre">ProbeResult.has()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.ProbeResult.__init__"><code class="docutils literal notranslate"><span class="pre">ProbeResult.__init__()</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.SSHResult"><code class="docutils literal notranslate"><span class="pre">SSHResult</span></code></a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.SSHResult.returncode"><code class="docutils literal notranslate"><span class="pre">SSHResult.returncode</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.SSHResult.stdout"><code class="docutils literal notranslate"><span class="pre">SSHResult.stdout</span></code></a></li>
@@ -92,6 +104,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.copy_from"><code class="docutils literal notranslate"><span class="pre">copy_from()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.copy_to"><code class="docutils literal notranslate"><span class="pre">copy_to()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.exec_remote"><code class="docutils literal notranslate"><span class="pre">exec_remote()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.probe_remote"><code class="docutils literal notranslate"><span class="pre">probe_remote()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.sync_dir"><code class="docutils literal notranslate"><span class="pre">sync_dir()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.setup"><code class="docutils literal notranslate"><span class="pre">setup()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.remove"><code class="docutils literal notranslate"><span class="pre">remove()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.status"><code class="docutils literal notranslate"><span class="pre">status()</span></code></a></li>
@@ -126,12 +140,13 @@
            <div itemprop="articleBody">
              
   <h1>Source code for scitex_ssh._primitives</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Basic SSH primitives — exec/copy/attach. No allowlist (always allowed).&quot;&quot;&quot;</span>
+<span></span><span class="sd">"""Basic SSH primitives — exec/copy/attach. No allowlist (always allowed)."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
+<span class="kn">import</span><span class="w"> </span><span class="nn">shlex</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
 
 
@@ -149,6 +164,74 @@
 
 
 
+<span class="n">_SAFE_TRANSPORT_DEFAULTS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"controlmaster"</span><span class="p">:</span> <span class="s2">"ControlMaster=no"</span><span class="p">,</span>
+    <span class="s2">"controlpath"</span><span class="p">:</span> <span class="s2">"ControlPath=none"</span><span class="p">,</span>
+    <span class="s2">"clearallforwardings"</span><span class="p">:</span> <span class="s2">"ClearAllForwardings=yes"</span><span class="p">,</span>
+<span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_with_safe_transport_defaults</span><span class="p">(</span><span class="n">ssh_opts</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Prepend safe-for-automation ssh defaults unless the caller already set them.</span>
+
+<span class="sd">    exec_remote/sync_dir/probe_remote/copy_to/copy_from are one-shot</span>
+<span class="sd">    automation calls, not interactive sessions — they should never</span>
+<span class="sd">    silently inherit a host's interactive-session baggage:</span>
+
+<span class="sd">    * ControlMaster multiplexing assumes a writable ``~/.ssh/`` for the</span>
+<span class="sd">      control socket. Containers commonly mount it read-only for NEW</span>
+<span class="sd">      sockets while leaving pre-existing ones live, which makes failures</span>
+<span class="sd">      look host-specific ("this alias works, that one doesn't") when it</span>
+<span class="sd">      is really just "which socket file happened to already exist."</span>
+<span class="sd">    * Local/RemoteForward entries in ``~/.ssh/config`` are typically</span>
+<span class="sd">      scoped to one human's single interactive session (a relay, an</span>
+<span class="sd">      audio forward, a reverse tunnel). Concurrent automated callers all</span>
+<span class="sd">      hitting the same alias will port-conflict on those fixed ports.</span>
+
+<span class="sd">    Both default off. A caller who deliberately wants multiplexing or</span>
+<span class="sd">    config-level forwards can still opt in by passing their own</span>
+<span class="sd">    ``-o ControlMaster=...`` / ``-o ControlPath=...`` / ``-o</span>
+<span class="sd">    ClearAllForwardings=no`` in ``ssh_opts`` — this only fills in keys</span>
+<span class="sd">    the caller did not already set. ``attach`` (an interactive session</span>
+<span class="sd">    by design) is deliberately NOT covered by this — a human attaching</span>
+<span class="sd">    to a host benefits from the same multiplexing/forwards that make</span>
+<span class="sd">    them risky for concurrent automation.</span>
+<span class="sd">    """</span>
+    <span class="n">already_set</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">ssh_opts</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"="</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">ssh_opts</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">ssh_opts</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"-o"</span>
+    <span class="p">}</span>
+    <span class="n">defaults</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">opt</span> <span class="ow">in</span> <span class="n">_SAFE_TRANSPORT_DEFAULTS</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">already_set</span><span class="p">:</span>
+            <span class="n">defaults</span> <span class="o">+=</span> <span class="p">[</span><span class="s2">"-o"</span><span class="p">,</span> <span class="n">opt</span><span class="p">]</span>
+    <span class="k">return</span> <span class="p">[</span><span class="o">*</span><span class="n">defaults</span><span class="p">,</span> <span class="o">*</span><span class="n">ssh_opts</span><span class="p">]</span>
+
+
+<div class="viewcode-block" id="ProbeResult">
+<a class="viewcode-back" href="../../api/scitex_ssh.html#scitex_ssh.ProbeResult">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ProbeResult</span><span class="p">:</span>
+    <span class="n">reachable</span><span class="p">:</span> <span class="nb">bool</span>
+    <span class="n">capabilities</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
+    <span class="n">returncode</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">stdout</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="n">stderr</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">ok</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Reachable and every requested capability present (vacuously True if none requested)."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">reachable</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">capabilities</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+
+<div class="viewcode-block" id="ProbeResult.has">
+<a class="viewcode-back" href="../../api/scitex_ssh.html#scitex_ssh.ProbeResult.has">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">has</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">capabilities</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span></div>
+</div>
+
+
+
 <div class="viewcode-block" id="exec_remote">
 <a class="viewcode-back" href="../../api/scitex_ssh.html#scitex_ssh.exec_remote">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">exec_remote</span><span class="p">(</span>
@@ -160,28 +243,109 @@
     <span class="n">timeout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">runner</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SSHResult</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Run a command on `host` via ssh.</span>
+<span class="w">    </span><span class="sd">"""Run a command on `host` via ssh.</span>
 
-<span class="sd">    `ssh_opts` is a list of raw ssh flags (e.g. [&#39;-A&#39;, &#39;-o&#39;, &#39;StrictHostKeyChecking=no&#39;])</span>
-<span class="sd">    passed through verbatim. Users opt into agent forwarding by passing &#39;-A&#39; themselves.</span>
+<span class="sd">    `ssh_opts` is a list of raw ssh flags (e.g. ['-A', '-o', 'StrictHostKeyChecking=no'])</span>
+<span class="sd">    passed through verbatim. Users opt into agent forwarding by passing '-A' themselves.</span>
+<span class="sd">    Defaults to `-o ControlMaster=no -o ControlPath=none -o ClearAllForwardings=yes`</span>
+<span class="sd">    (see `_with_safe_transport_defaults`) unless `ssh_opts` already sets one of those</span>
+<span class="sd">    keys — a one-shot call shouldn't inherit multiplexing or ambient config forwards.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    runner : callable, optional</span>
-<span class="sd">        Subprocess invoker matching ``subprocess.run``&#39;s signature. Defaults</span>
+<span class="sd">        Subprocess invoker matching ``subprocess.run``'s signature. Defaults</span>
 <span class="sd">        to ``subprocess.run``. Pass a hand-rolled fake from tests to observe</span>
 <span class="sd">        and stub the call without mocks.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">runner</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">runner</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span>
-    <span class="n">cmd</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;ssh&quot;</span><span class="p">,</span> <span class="o">*</span><span class="n">ssh_opts</span><span class="p">,</span> <span class="n">host</span><span class="p">,</span> <span class="n">command</span><span class="p">]</span>
+    <span class="n">cmd</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"ssh"</span><span class="p">,</span> <span class="o">*</span><span class="n">_with_safe_transport_defaults</span><span class="p">(</span><span class="n">ssh_opts</span><span class="p">),</span> <span class="n">host</span><span class="p">,</span> <span class="n">command</span><span class="p">]</span>
     <span class="n">proc</span> <span class="o">=</span> <span class="n">runner</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="n">timeout</span><span class="p">)</span>
     <span class="n">result</span> <span class="o">=</span> <span class="n">SSHResult</span><span class="p">(</span><span class="n">proc</span><span class="o">.</span><span class="n">returncode</span><span class="p">,</span> <span class="n">proc</span><span class="o">.</span><span class="n">stdout</span><span class="p">,</span> <span class="n">proc</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">check</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">result</span><span class="o">.</span><span class="n">success</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;ssh </span><span class="si">{</span><span class="n">host</span><span class="si">!r}</span><span class="s2"> failed (rc=</span><span class="si">{</span><span class="n">proc</span><span class="o">.</span><span class="n">returncode</span><span class="si">}</span><span class="s2">): </span><span class="si">{</span><span class="n">proc</span><span class="o">.</span><span class="n">stderr</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="sa">f</span><span class="s2">"ssh </span><span class="si">{</span><span class="n">host</span><span class="si">!r}</span><span class="s2"> failed (rc=</span><span class="si">{</span><span class="n">proc</span><span class="o">.</span><span class="n">returncode</span><span class="si">}</span><span class="s2">): </span><span class="si">{</span><span class="n">proc</span><span class="o">.</span><span class="n">stderr</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
         <span class="p">)</span>
     <span class="k">return</span> <span class="n">result</span></div>
+
+
+
+<div class="viewcode-block" id="probe_remote">
+<a class="viewcode-back" href="../../api/scitex_ssh.html#scitex_ssh.probe_remote">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">probe_remote</span><span class="p">(</span>
+    <span class="n">host</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">requires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span>
+    <span class="n">ssh_opts</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span>
+    <span class="n">timeout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">runner</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ProbeResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Reachability + capability preflight over a single ssh round-trip.</span>
+
+<span class="sd">    Confirms `host` answers, then checks each name in `requires` via</span>
+<span class="sd">    `command -v &lt;name&gt;` on the remote (e.g. "apptainer", "rsync"). Policy-free</span>
+<span class="sd">    like `sync_dir`: the caller decides which capabilities matter (what to</span>
+<span class="sd">    require, what to do if missing); this only reports what is there.</span>
+
+<span class="sd">    Capability names are matched to remote output by ORDER, not by echoing</span>
+<span class="sd">    the name back through the remote shell — avoids any quoting hazard for</span>
+<span class="sd">    unusual capability strings and tolerates login-banner/MOTD noise on</span>
+<span class="sd">    stdout (the reachability marker is located by scanning, not by assuming</span>
+<span class="sd">    it is line 0).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    host : str</span>
+<span class="sd">        Remote ssh host (an ``~/.ssh/config`` alias like ``login.example.com`` works).</span>
+<span class="sd">    requires : sequence of str</span>
+<span class="sd">        Executable names to probe for via ``command -v`` on the remote.</span>
+<span class="sd">        Empty by default — a bare reachability check.</span>
+<span class="sd">    ssh_opts : sequence of str</span>
+<span class="sd">        Raw ssh flags forwarded verbatim, same convention as ``exec_remote``</span>
+<span class="sd">        (including the same safe-by-default ControlMaster/ClearAllForwardings</span>
+<span class="sd">        behavior — see ``_with_safe_transport_defaults``).</span>
+<span class="sd">    timeout : float, optional</span>
+<span class="sd">        Passed through to the underlying ``ssh`` subprocess call.</span>
+<span class="sd">    runner : callable, optional</span>
+<span class="sd">        ``subprocess.run``-shaped invoker; defaults to ``subprocess.run``.</span>
+<span class="sd">        Pass a hand-rolled fake from tests to observe argv without mocks.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    ProbeResult</span>
+<span class="sd">        ``reachable`` is False if ssh itself failed (down, auth, timeout) —</span>
+<span class="sd">        in that case ``capabilities`` is always empty rather than reporting</span>
+<span class="sd">        every requirement as absent, since an unreachable host tells you</span>
+<span class="sd">        nothing about what is installed there.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">runner</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">runner</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span>
+    <span class="n">marker</span> <span class="o">=</span> <span class="s2">"__SCITEX_SSH_PROBE_REACHABLE__"</span>
+    <span class="n">parts</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"echo </span><span class="si">{</span><span class="n">marker</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">req</span> <span class="ow">in</span> <span class="n">requires</span><span class="p">:</span>
+        <span class="n">q</span> <span class="o">=</span> <span class="n">shlex</span><span class="o">.</span><span class="n">quote</span><span class="p">(</span><span class="n">req</span><span class="p">)</span>
+        <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"command -v </span><span class="si">{</span><span class="n">q</span><span class="si">}</span><span class="s2"> &gt;/dev/null 2&gt;&amp;1 &amp;&amp; echo yes || echo no"</span><span class="p">)</span>
+    <span class="n">remote_cmd</span> <span class="o">=</span> <span class="s2">" ; "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span>
+    <span class="n">cmd</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"ssh"</span><span class="p">,</span> <span class="o">*</span><span class="n">_with_safe_transport_defaults</span><span class="p">(</span><span class="n">ssh_opts</span><span class="p">),</span> <span class="n">host</span><span class="p">,</span> <span class="n">remote_cmd</span><span class="p">]</span>
+    <span class="n">proc</span> <span class="o">=</span> <span class="n">runner</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="n">timeout</span><span class="p">)</span>
+
+    <span class="n">lines</span> <span class="o">=</span> <span class="n">proc</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span>
+    <span class="n">reachable</span> <span class="o">=</span> <span class="n">proc</span><span class="o">.</span><span class="n">returncode</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">marker</span> <span class="ow">in</span> <span class="n">lines</span>
+    <span class="n">capabilities</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">if</span> <span class="n">reachable</span><span class="p">:</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="n">lines</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">marker</span><span class="p">)</span>
+        <span class="n">cap_lines</span> <span class="o">=</span> <span class="n">lines</span><span class="p">[</span><span class="n">idx</span> <span class="o">+</span> <span class="mi">1</span> <span class="p">:</span> <span class="n">idx</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">requires</span><span class="p">)]</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">requires</span><span class="p">,</span> <span class="n">cap_lines</span><span class="p">):</span>
+            <span class="n">capabilities</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"yes"</span>
+
+    <span class="k">return</span> <span class="n">ProbeResult</span><span class="p">(</span>
+        <span class="n">reachable</span><span class="o">=</span><span class="n">reachable</span><span class="p">,</span>
+        <span class="n">capabilities</span><span class="o">=</span><span class="n">capabilities</span><span class="p">,</span>
+        <span class="n">returncode</span><span class="o">=</span><span class="n">proc</span><span class="o">.</span><span class="n">returncode</span><span class="p">,</span>
+        <span class="n">stdout</span><span class="o">=</span><span class="n">proc</span><span class="o">.</span><span class="n">stdout</span><span class="p">,</span>
+        <span class="n">stderr</span><span class="o">=</span><span class="n">proc</span><span class="o">.</span><span class="n">stderr</span><span class="p">,</span>
+    <span class="p">)</span></div>
 
 
 
@@ -196,15 +360,16 @@
     <span class="n">ssh_opts</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span>
     <span class="n">runner</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SSHResult</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;scp local `src` to `host:dest`. ssh_opts forwarded via -o.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""scp local `src` to `host:dest`. ssh_opts forwarded via -o (same</span>
+<span class="sd">    safe-by-default ControlMaster/ClearAllForwardings behavior as exec_remote)."""</span>
     <span class="k">if</span> <span class="n">runner</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">runner</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span>
     <span class="n">cmd</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="s2">&quot;scp&quot;</span><span class="p">,</span>
-        <span class="o">*</span><span class="p">([</span><span class="s2">&quot;-r&quot;</span><span class="p">]</span> <span class="k">if</span> <span class="n">recursive</span> <span class="k">else</span> <span class="p">[]),</span>
-        <span class="o">*</span><span class="n">_ssh_opts_to_scp</span><span class="p">(</span><span class="n">ssh_opts</span><span class="p">),</span>
+        <span class="s2">"scp"</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">([</span><span class="s2">"-r"</span><span class="p">]</span> <span class="k">if</span> <span class="n">recursive</span> <span class="k">else</span> <span class="p">[]),</span>
+        <span class="o">*</span><span class="n">_ssh_opts_to_scp</span><span class="p">(</span><span class="n">_with_safe_transport_defaults</span><span class="p">(</span><span class="n">ssh_opts</span><span class="p">)),</span>
         <span class="n">src</span><span class="p">,</span>
-        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">host</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">dest</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">host</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">dest</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
     <span class="p">]</span>
     <span class="n">proc</span> <span class="o">=</span> <span class="n">runner</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">SSHResult</span><span class="p">(</span><span class="n">proc</span><span class="o">.</span><span class="n">returncode</span><span class="p">,</span> <span class="n">proc</span><span class="o">.</span><span class="n">stdout</span><span class="p">,</span> <span class="n">proc</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span></div>
@@ -222,14 +387,107 @@
     <span class="n">ssh_opts</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span>
     <span class="n">runner</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SSHResult</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;scp `host:src` to local `dest`.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""scp `host:src` to local `dest`. Same safe-by-default ssh_opts as copy_to."""</span>
     <span class="k">if</span> <span class="n">runner</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">runner</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span>
     <span class="n">cmd</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="s2">&quot;scp&quot;</span><span class="p">,</span>
-        <span class="o">*</span><span class="p">([</span><span class="s2">&quot;-r&quot;</span><span class="p">]</span> <span class="k">if</span> <span class="n">recursive</span> <span class="k">else</span> <span class="p">[]),</span>
-        <span class="o">*</span><span class="n">_ssh_opts_to_scp</span><span class="p">(</span><span class="n">ssh_opts</span><span class="p">),</span>
-        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">host</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">src</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+        <span class="s2">"scp"</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">([</span><span class="s2">"-r"</span><span class="p">]</span> <span class="k">if</span> <span class="n">recursive</span> <span class="k">else</span> <span class="p">[]),</span>
+        <span class="o">*</span><span class="n">_ssh_opts_to_scp</span><span class="p">(</span><span class="n">_with_safe_transport_defaults</span><span class="p">(</span><span class="n">ssh_opts</span><span class="p">)),</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">host</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">src</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="n">dest</span><span class="p">,</span>
+    <span class="p">]</span>
+    <span class="n">proc</span> <span class="o">=</span> <span class="n">runner</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">SSHResult</span><span class="p">(</span><span class="n">proc</span><span class="o">.</span><span class="n">returncode</span><span class="p">,</span> <span class="n">proc</span><span class="o">.</span><span class="n">stdout</span><span class="p">,</span> <span class="n">proc</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="sync_dir">
+<a class="viewcode-back" href="../../api/scitex_ssh.html#scitex_ssh.sync_dir">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">sync_dir</span><span class="p">(</span>
+    <span class="n">host</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">local</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">remote</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">direction</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"push"</span><span class="p">,</span>
+    <span class="n">exclude</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span>
+    <span class="n">delete</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">extra_opts</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span>
+    <span class="n">ssh_opts</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span>
+    <span class="n">runner</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SSHResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""rsync a directory one-way between local and ``host`` over ssh.</span>
+
+<span class="sd">    A thin, policy-free wrapper over ``rsync -a`` for syncing a directory</span>
+<span class="sd">    tree between the local machine and a remote host. Unlike ``copy_to`` /</span>
+<span class="sd">    ``copy_from`` (single-shot scp, no delta/exclude), this does an</span>
+<span class="sd">    incremental transfer with per-file excludes — the right tool for</span>
+<span class="sd">    mirroring a per-user dir (e.g. ``~/.scitex/scholar/library``) between</span>
+<span class="sd">    a WSL host and an HPC login node.</span>
+
+<span class="sd">    The primitive is deliberately generic: it never decides *what* to</span>
+<span class="sd">    exclude or *whether* to delete. Callers pass ``exclude`` globs and any</span>
+<span class="sd">    ``extra_opts`` (``--checksum``, ``--mkpath``, ``--dry-run``, …); any</span>
+<span class="sd">    post-sync step (e.g. rebuilding a derived index) is the caller's job</span>
+<span class="sd">    via ``exec_remote``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    host : str</span>
+<span class="sd">        Remote ssh host (an ``~/.ssh/config`` alias like ``login.example.com`` works).</span>
+<span class="sd">    local : str</span>
+<span class="sd">        Local directory path. Trailing-slash semantics are rsync's and are</span>
+<span class="sd">        passed through verbatim: ``src/`` copies *contents*, ``src`` copies</span>
+<span class="sd">        the dir itself. The caller controls this.</span>
+<span class="sd">    remote : str</span>
+<span class="sd">        Remote directory path on ``host``.</span>
+<span class="sd">    direction : {"push", "pull"}</span>
+<span class="sd">        ``push`` sends ``local`` → ``host:remote`` (default); ``pull`` pulls</span>
+<span class="sd">        ``host:remote`` → ``local``.</span>
+<span class="sd">    exclude : sequence of str</span>
+<span class="sd">        Glob patterns passed as ``--exclude=&lt;pat&gt;`` (e.g. ``index.db``,</span>
+<span class="sd">        ``*.db-wal``). Never ship a live database file or its</span>
+<span class="sd">        write-ahead log — copying one mid-write yields a corrupt</span>
+<span class="sd">        destination, so exclude it and rebuild or snapshot it</span>
+<span class="sd">        caller-side.</span>
+<span class="sd">    delete : bool</span>
+<span class="sd">        Add ``--delete`` (mirror deletions). Off by default: an additive</span>
+<span class="sd">        merge library should not have receiver-side files deleted.</span>
+<span class="sd">    extra_opts : sequence of str</span>
+<span class="sd">        Raw rsync flags appended verbatim (escape hatch for</span>
+<span class="sd">        ``--checksum``, ``--mkpath``, ``--dry-run``, ``--info=progress2``).</span>
+<span class="sd">    ssh_opts : sequence of str</span>
+<span class="sd">        ssh flags for the transport; wired via ``-e 'ssh &lt;opts&gt;'`` (e.g.</span>
+<span class="sd">        ``['-o', 'BatchMode=yes']`` for non-interactive cron). Always includes</span>
+<span class="sd">        the same safe-by-default ControlMaster/ClearAllForwardings behavior as</span>
+<span class="sd">        ``exec_remote`` (see ``_with_safe_transport_defaults``) — a plain rsync</span>
+<span class="sd">        transport shouldn't inherit multiplexing or ambient config forwards</span>
+<span class="sd">        either.</span>
+<span class="sd">    runner : callable, optional</span>
+<span class="sd">        ``subprocess.run``-shaped invoker; defaults to ``subprocess.run``.</span>
+<span class="sd">        Pass a hand-rolled fake from tests to observe argv without mocks.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">direction</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"push"</span><span class="p">,</span> <span class="s2">"pull"</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"direction must be 'push' or 'pull', got </span><span class="si">{</span><span class="n">direction</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">runner</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">runner</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span>
+
+    <span class="n">local_end</span> <span class="o">=</span> <span class="n">local</span>
+    <span class="n">remote_end</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">host</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">remote</span><span class="si">}</span><span class="s2">"</span>
+    <span class="n">src</span><span class="p">,</span> <span class="n">dest</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="p">(</span><span class="n">local_end</span><span class="p">,</span> <span class="n">remote_end</span><span class="p">)</span> <span class="k">if</span> <span class="n">direction</span> <span class="o">==</span> <span class="s2">"push"</span> <span class="k">else</span> <span class="p">(</span><span class="n">remote_end</span><span class="p">,</span> <span class="n">local_end</span><span class="p">)</span>
+    <span class="p">)</span>
+
+    <span class="n">cmd</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="s2">"rsync"</span><span class="p">,</span>
+        <span class="s2">"-a"</span><span class="p">,</span>
+        <span class="s2">"--partial"</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">([</span><span class="s2">"--delete"</span><span class="p">]</span> <span class="k">if</span> <span class="n">delete</span> <span class="k">else</span> <span class="p">[]),</span>
+        <span class="o">*</span><span class="n">extra_opts</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">[</span><span class="sa">f</span><span class="s2">"--exclude=</span><span class="si">{</span><span class="n">pat</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">pat</span> <span class="ow">in</span> <span class="n">exclude</span><span class="p">],</span>
+        <span class="s2">"-e"</span><span class="p">,</span>
+        <span class="s2">"ssh "</span> <span class="o">+</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">_with_safe_transport_defaults</span><span class="p">(</span><span class="n">ssh_opts</span><span class="p">)),</span>
+        <span class="n">src</span><span class="p">,</span>
         <span class="n">dest</span><span class="p">,</span>
     <span class="p">]</span>
     <span class="n">proc</span> <span class="o">=</span> <span class="n">runner</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -245,10 +503,10 @@
     <span class="o">*</span><span class="p">,</span>
     <span class="n">ssh_opts</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Interactive ssh -t. Replaces current process via os.execvp; returns rc only on failure-to-launch.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Interactive ssh -t. Replaces current process via os.execvp; returns rc only on failure-to-launch."""</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 
-    <span class="n">cmd</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;ssh&quot;</span><span class="p">,</span> <span class="s2">&quot;-t&quot;</span><span class="p">,</span> <span class="o">*</span><span class="n">ssh_opts</span><span class="p">,</span> <span class="n">host</span><span class="p">]</span>
+    <span class="n">cmd</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"ssh"</span><span class="p">,</span> <span class="s2">"-t"</span><span class="p">,</span> <span class="o">*</span><span class="n">ssh_opts</span><span class="p">,</span> <span class="n">host</span><span class="p">]</span>
     <span class="k">if</span> <span class="n">command</span><span class="p">:</span>
         <span class="n">cmd</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">command</span><span class="p">)</span>
     <span class="n">os</span><span class="o">.</span><span class="n">execvp</span><span class="p">(</span><span class="n">cmd</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">cmd</span><span class="p">)</span>
@@ -257,15 +515,15 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_ssh_opts_to_scp</span><span class="p">(</span><span class="n">opts</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;scp shares ssh&#39;s `-o KEY=VAL` syntax but rejects `-A` etc.</span>
+<span class="w">    </span><span class="sd">"""scp shares ssh's `-o KEY=VAL` syntax but rejects `-A` etc.</span>
 
 <span class="sd">    Pass through `-o` pairs and `-i identity`; drop the rest with no warning</span>
 <span class="sd">    (basic flags like -A are tunnel-related and not relevant for scp).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">out</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">opts</span><span class="p">):</span>
-        <span class="k">if</span> <span class="n">opts</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;-o&quot;</span><span class="p">,</span> <span class="s2">&quot;-i&quot;</span><span class="p">,</span> <span class="s2">&quot;-P&quot;</span><span class="p">,</span> <span class="s2">&quot;-F&quot;</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">opts</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"-o"</span><span class="p">,</span> <span class="s2">"-i"</span><span class="p">,</span> <span class="s2">"-P"</span><span class="p">,</span> <span class="s2">"-F"</span><span class="p">):</span>
             <span class="k">if</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">opts</span><span class="p">):</span>
                 <span class="n">out</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="n">opts</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">opts</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]])</span>
             <span class="n">i</span> <span class="o">+=</span> <span class="mi">2</span>
@@ -284,7 +542,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024-2026, Yusuke Watanabe.</p>
+    <p>&#169; Copyright 2024-2027, SciTeX.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

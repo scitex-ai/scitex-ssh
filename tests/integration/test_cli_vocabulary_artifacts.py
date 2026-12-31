@@ -82,3 +82,24 @@ def test_ssh_protocol_is_declared_as_a_namespace_noun():
     nouns = yaml.safe_load(dictionary.read_text()).get("nouns", [])
     # Assert
     assert "ssh" in nouns
+
+
+def test_wheel_and_sdist_include_the_offline_docs_with_theme_license(vocabulary_artifacts):
+    # Arrange
+    _, wheel, sdist = vocabulary_artifacts
+    required = {"index.html", "_static/LICENSE-sphinx-rtd-theme.txt"}
+    # Act
+    with zipfile.ZipFile(wheel) as archive:
+        wheel_files = {
+            name.split("/_sphinx_html/", 1)[1]
+            for name in archive.namelist()
+            if "/_sphinx_html/" in name
+        }
+    with tarfile.open(sdist) as archive:
+        source_files = {
+            name.split("/_sphinx_html/", 1)[1]
+            for name in archive.getnames()
+            if "/_sphinx_html/" in name
+        }
+    # Assert
+    assert required <= wheel_files & source_files

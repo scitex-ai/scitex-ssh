@@ -6,15 +6,16 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SciTeX SSH - Persistent SSH (Secure Shell) Reverse Tunnel &mdash; SciTeX SSH v1.0.1</title>
+  <title>SciTeX SSH - Persistent SSH (Secure Shell) Reverse Tunnel &mdash; SciTeX SSH v1.3.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx_autodoc_typehints.css?v=057ac668" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=292eb321"></script>
+      <script src="_static/documentation_options.js?v=96647119"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -82,6 +83,17 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="api/scitex_ssh.html">scitex_ssh</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.PolicyError"><code class="docutils literal notranslate"><span class="pre">PolicyError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.ProbeResult"><code class="docutils literal notranslate"><span class="pre">ProbeResult</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.ProbeResult.reachable"><code class="docutils literal notranslate"><span class="pre">ProbeResult.reachable</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.ProbeResult.capabilities"><code class="docutils literal notranslate"><span class="pre">ProbeResult.capabilities</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.ProbeResult.returncode"><code class="docutils literal notranslate"><span class="pre">ProbeResult.returncode</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.ProbeResult.stdout"><code class="docutils literal notranslate"><span class="pre">ProbeResult.stdout</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.ProbeResult.stderr"><code class="docutils literal notranslate"><span class="pre">ProbeResult.stderr</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.ProbeResult.ok"><code class="docutils literal notranslate"><span class="pre">ProbeResult.ok</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.ProbeResult.has"><code class="docutils literal notranslate"><span class="pre">ProbeResult.has()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.ProbeResult.__init__"><code class="docutils literal notranslate"><span class="pre">ProbeResult.__init__()</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.SSHResult"><code class="docutils literal notranslate"><span class="pre">SSHResult</span></code></a><ul>
 <li class="toctree-l3"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.SSHResult.returncode"><code class="docutils literal notranslate"><span class="pre">SSHResult.returncode</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.SSHResult.stdout"><code class="docutils literal notranslate"><span class="pre">SSHResult.stdout</span></code></a></li>
@@ -94,6 +106,8 @@
 <li class="toctree-l2"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.copy_from"><code class="docutils literal notranslate"><span class="pre">copy_from()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.copy_to"><code class="docutils literal notranslate"><span class="pre">copy_to()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.exec_remote"><code class="docutils literal notranslate"><span class="pre">exec_remote()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.probe_remote"><code class="docutils literal notranslate"><span class="pre">probe_remote()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.sync_dir"><code class="docutils literal notranslate"><span class="pre">sync_dir()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.setup"><code class="docutils literal notranslate"><span class="pre">setup()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.remove"><code class="docutils literal notranslate"><span class="pre">remove()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.status"><code class="docutils literal notranslate"><span class="pre">status()</span></code></a></li>
@@ -118,7 +132,7 @@
       <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
       <li class="breadcrumb-item active">SciTeX SSH - Persistent SSH (Secure Shell) Reverse Tunnel</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://github.com/ywatanabe1989/scitex-ssh/blob/main/docs/sphinx/index.rst" class="fa fa-github"> Edit on GitHub</a>
+              <a href="https://github.com/scitex-ai/scitex-ssh/blob/main/docs/sphinx/index.rst" class="fa fa-github"> Edit on GitHub</a>
       </li>
   </ul>
   <hr/>
@@ -169,11 +183,14 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="api/scitex_ssh.html">scitex_ssh</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.PolicyError"><code class="docutils literal notranslate"><span class="pre">PolicyError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.ProbeResult"><code class="docutils literal notranslate"><span class="pre">ProbeResult</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.SSHResult"><code class="docutils literal notranslate"><span class="pre">SSHResult</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.attach"><code class="docutils literal notranslate"><span class="pre">attach()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.copy_from"><code class="docutils literal notranslate"><span class="pre">copy_from()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.copy_to"><code class="docutils literal notranslate"><span class="pre">copy_to()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.exec_remote"><code class="docutils literal notranslate"><span class="pre">exec_remote()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.probe_remote"><code class="docutils literal notranslate"><span class="pre">probe_remote()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.sync_dir"><code class="docutils literal notranslate"><span class="pre">sync_dir()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.setup"><code class="docutils literal notranslate"><span class="pre">setup()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.remove"><code class="docutils literal notranslate"><span class="pre">remove()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.status"><code class="docutils literal notranslate"><span class="pre">status()</span></code></a></li>
@@ -216,7 +233,7 @@ server on the forwarded port, and the connection is routed back through the tunn
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">scitex_ssh</span>
 
 <span class="c1"># Set up a tunnel</span>
-<span class="n">result</span> <span class="o">=</span> <span class="n">scitex_ssh</span><span class="o">.</span><span class="n">setup</span><span class="p">(</span><span class="mi">2222</span><span class="p">,</span> <span class="s2">&quot;user@bastion.example.com&quot;</span><span class="p">,</span> <span class="s2">&quot;~/.ssh/id_rsa&quot;</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">scitex_ssh</span><span class="o">.</span><span class="n">setup</span><span class="p">(</span><span class="mi">2222</span><span class="p">,</span> <span class="s2">"user@bastion.example.com"</span><span class="p">,</span> <span class="s2">"~/.ssh/id_rsa"</span><span class="p">)</span>
 
 <span class="c1"># Check status</span>
 <span class="n">result</span> <span class="o">=</span> <span class="n">scitex_ssh</span><span class="o">.</span><span class="n">status</span><span class="p">()</span>
@@ -252,7 +269,7 @@ scitex-ssh<span class="w"> </span>remove<span class="w"> </span>-p<span class="w
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024-2026, Yusuke Watanabe.</p>
+    <p>&#169; Copyright 2024-2027, SciTeX.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

@@ -38,11 +38,11 @@ def test_exec_remote_builds_plain_ssh_argv_from_host_and_command(subprocess_shim
     # Arrange
     subprocess_shim.install("ssh", rc=0, stdout="hi")
     # Act
-    exec_remote("spartan", "hostname")
+    exec_remote("login.example.com", "hostname")
     # Assert
     assert subprocess_shim.argv("ssh") == [
         *SAFE_TRANSPORT_DEFAULTS,
-        "spartan",
+        "login.example.com",
         "hostname",
     ]
 
@@ -51,7 +51,7 @@ def test_exec_remote_returns_sshresult_instance(subprocess_shim):
     # Arrange
     subprocess_shim.install("ssh", rc=0, stdout="hi")
     # Act
-    result = exec_remote("spartan", "hostname")
+    result = exec_remote("login.example.com", "hostname")
     # Assert
     assert isinstance(result, SSHResult)
 
@@ -60,7 +60,7 @@ def test_exec_remote_marks_zero_exit_as_success(subprocess_shim):
     # Arrange
     subprocess_shim.install("ssh", rc=0, stdout="hi")
     # Act
-    result = exec_remote("spartan", "hostname")
+    result = exec_remote("login.example.com", "hostname")
     # Assert
     assert result.success is True
 
@@ -69,7 +69,7 @@ def test_exec_remote_captures_remote_stdout(subprocess_shim):
     # Arrange
     subprocess_shim.install("ssh", rc=0, stdout="hi")
     # Act
-    result = exec_remote("spartan", "hostname")
+    result = exec_remote("login.example.com", "hostname")
     # Assert
     assert result.stdout == "hi"
 
@@ -153,7 +153,7 @@ def test_sync_dir_push_puts_remote_dest_last(subprocess_shim):
     # Arrange
     subprocess_shim.install("rsync", rc=0)
     # Act
-    sync_dir("spartan", "/local/lib/", "~/lib/")
+    sync_dir("login.example.com", "/local/lib/", "~/lib/")
     # Assert
     assert subprocess_shim.argv("rsync") == [
         "-a",
@@ -161,7 +161,7 @@ def test_sync_dir_push_puts_remote_dest_last(subprocess_shim):
         "-e",
         "ssh " + " ".join(SAFE_TRANSPORT_DEFAULTS),
         "/local/lib/",
-        "spartan:~/lib/",
+        "login.example.com:~/lib/",
     ]
 
 
@@ -169,14 +169,14 @@ def test_sync_dir_pull_puts_remote_src_first(subprocess_shim):
     # Arrange
     subprocess_shim.install("rsync", rc=0)
     # Act
-    sync_dir("spartan", "/local/lib/", "~/lib/", direction="pull")
+    sync_dir("login.example.com", "/local/lib/", "~/lib/", direction="pull")
     # Assert
     assert subprocess_shim.argv("rsync") == [
         "-a",
         "--partial",
         "-e",
         "ssh " + " ".join(SAFE_TRANSPORT_DEFAULTS),
-        "spartan:~/lib/",
+        "login.example.com:~/lib/",
         "/local/lib/",
     ]
 
@@ -261,16 +261,16 @@ def test_probe_remote_targets_host_as_second_to_last_ssh_arg(subprocess_shim):
     # Arrange — safe transport defaults precede host/remote_cmd now
     subprocess_shim.install("ssh", rc=0, stdout="__SCITEX_SSH_PROBE_REACHABLE__\n")
     # Act
-    probe_remote("spartan")
+    probe_remote("login.example.com")
     # Assert
-    assert subprocess_shim.argv("ssh")[-2] == "spartan"
+    assert subprocess_shim.argv("ssh")[-2] == "login.example.com"
 
 
 def test_probe_remote_remote_command_echoes_the_marker(subprocess_shim):
     # Arrange
     subprocess_shim.install("ssh", rc=0, stdout="__SCITEX_SSH_PROBE_REACHABLE__\n")
     # Act
-    probe_remote("spartan")
+    probe_remote("login.example.com")
     # Assert
     assert "echo __SCITEX_SSH_PROBE_REACHABLE__" in subprocess_shim.argv("ssh")[-1]
 
@@ -279,7 +279,7 @@ def test_probe_remote_includes_safe_transport_defaults(subprocess_shim):
     # Arrange
     subprocess_shim.install("ssh", rc=0, stdout="__SCITEX_SSH_PROBE_REACHABLE__\n")
     # Act
-    probe_remote("spartan")
+    probe_remote("login.example.com")
     # Assert
     argv = subprocess_shim.argv("ssh")
     assert argv[: len(SAFE_TRANSPORT_DEFAULTS)] == SAFE_TRANSPORT_DEFAULTS
@@ -307,7 +307,7 @@ def test_probe_remote_marks_reachable_on_zero_exit_with_marker(subprocess_shim):
     # Arrange
     subprocess_shim.install("ssh", rc=0, stdout="__SCITEX_SSH_PROBE_REACHABLE__\n")
     # Act
-    result = probe_remote("spartan")
+    result = probe_remote("login.example.com")
     # Assert
     assert result.reachable is True
 
@@ -318,7 +318,7 @@ def test_probe_remote_parses_present_capability_by_order(subprocess_shim):
         "ssh", rc=0, stdout="__SCITEX_SSH_PROBE_REACHABLE__\nyes\n"
     )
     # Act
-    result = probe_remote("spartan", requires=["apptainer"])
+    result = probe_remote("login.example.com", requires=["apptainer"])
     # Assert
     assert result.capabilities == {"apptainer": True}
 
@@ -327,7 +327,7 @@ def test_probe_remote_parses_missing_capability_by_order(subprocess_shim):
     # Arrange
     subprocess_shim.install("ssh", rc=0, stdout="__SCITEX_SSH_PROBE_REACHABLE__\nno\n")
     # Act
-    result = probe_remote("spartan", requires=["apptainer"])
+    result = probe_remote("login.example.com", requires=["apptainer"])
     # Assert
     assert result.capabilities == {"apptainer": False}
 
@@ -337,10 +337,10 @@ def test_probe_remote_tolerates_motd_noise_before_marker(subprocess_shim):
     subprocess_shim.install(
         "ssh",
         rc=0,
-        stdout="Welcome to Spartan\nMOTD line 2\n__SCITEX_SSH_PROBE_REACHABLE__\nyes\n",
+        stdout="Welcome to the cluster\nMOTD line 2\n__SCITEX_SSH_PROBE_REACHABLE__\nyes\n",
     )
     # Act
-    result = probe_remote("spartan", requires=["rsync"])
+    result = probe_remote("login.example.com", requires=["rsync"])
     # Assert
     assert result.reachable is True and result.capabilities == {"rsync": True}
 
@@ -351,7 +351,7 @@ def test_probe_remote_maps_multiple_requires_in_order(subprocess_shim):
         "ssh", rc=0, stdout="__SCITEX_SSH_PROBE_REACHABLE__\nyes\nno\n"
     )
     # Act
-    result = probe_remote("spartan", requires=["rsync", "apptainer"])
+    result = probe_remote("login.example.com", requires=["rsync", "apptainer"])
     # Assert
     assert result.capabilities == {"rsync": True, "apptainer": False}
 
@@ -361,7 +361,7 @@ def test_probe_remote_shell_quotes_requirement_names(subprocess_shim):
     subprocess_shim.install("ssh", rc=0, stdout="__SCITEX_SSH_PROBE_REACHABLE__\nno\n")
     dangerous = "some tool; rm -rf /"
     # Act
-    probe_remote("spartan", requires=[dangerous])
+    probe_remote("login.example.com", requires=[dangerous])
     # Assert — the requirement round-trips as ONE shell token, proving it
     # was quoted rather than word-split/executed as separate commands.
     remote_cmd = subprocess_shim.argv("ssh")[-1]
@@ -372,7 +372,7 @@ def test_probe_remote_returns_probeResult_instance(subprocess_shim):
     # Arrange
     subprocess_shim.install("ssh", rc=0, stdout="__SCITEX_SSH_PROBE_REACHABLE__\n")
     # Act
-    result = probe_remote("spartan")
+    result = probe_remote("login.example.com")
     # Assert
     assert isinstance(result, ProbeResult)
 

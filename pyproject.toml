@@ -4,14 +4,12 @@ build-backend = "hatchling.build"
 
 [project]
 name = "scitex-ssh"
-version = "1.2.1"
+version = "1.3.0"
 description = "SSH primitives for SciTeX (exec/copy/attach/tunnel; per-host allowlist)"
 readme = "README.md"
 license = "AGPL-3.0-only"
 requires-python = ">=3.9"
-authors = [
-    { name = "Yusuke Watanabe", email = "ywatanabe@scitex.ai" },
-]
+authors = [{ name = "SciTeX" }]
 keywords = [
     "scitex",
     "ssh",
@@ -72,8 +70,8 @@ scitex-ssh = "scitex_ssh"
 scitex-ssh = "scitex_ssh"
 
 [project.urls]
-Homepage = "https://github.com/ywatanabe1989/scitex-ssh"
-Repository = "https://github.com/ywatanabe1989/scitex-ssh"
+Homepage = "https://github.com/scitex-ai/scitex-ssh"
+Repository = "https://github.com/scitex-ai/scitex-ssh"
 Documentation = "https://scitex-ssh.readthedocs.io"
 
 [tool.hatch.build.targets.wheel]

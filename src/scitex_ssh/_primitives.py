@@ -141,7 +141,7 @@ def probe_remote(
     Parameters
     ----------
     host : str
-        Remote ssh host (an ``~/.ssh/config`` alias like ``spartan`` works).
+        Remote ssh host (an ``~/.ssh/config`` alias like ``login.example.com`` works).
     requires : sequence of str
         Executable names to probe for via ``command -v`` on the remote.
         Empty by default — a bare reachability check.
@@ -269,7 +269,7 @@ def sync_dir(
     Parameters
     ----------
     host : str
-        Remote ssh host (an ``~/.ssh/config`` alias like ``spartan`` works).
+        Remote ssh host (an ``~/.ssh/config`` alias like ``login.example.com`` works).
     local : str
         Local directory path. Trailing-slash semantics are rsync's and are
         passed through verbatim: ``src/`` copies *contents*, ``src`` copies

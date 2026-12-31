@@ -6,15 +6,16 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>How It Works &mdash; SciTeX SSH v1.0.1</title>
+  <title>How It Works &mdash; SciTeX SSH v1.3.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx_autodoc_typehints.css?v=057ac668" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=292eb321"></script>
+      <script src="_static/documentation_options.js?v=96647119"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -83,6 +84,17 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="api/scitex_ssh.html">scitex_ssh</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.PolicyError"><code class="docutils literal notranslate"><span class="pre">PolicyError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.ProbeResult"><code class="docutils literal notranslate"><span class="pre">ProbeResult</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.ProbeResult.reachable"><code class="docutils literal notranslate"><span class="pre">ProbeResult.reachable</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.ProbeResult.capabilities"><code class="docutils literal notranslate"><span class="pre">ProbeResult.capabilities</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.ProbeResult.returncode"><code class="docutils literal notranslate"><span class="pre">ProbeResult.returncode</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.ProbeResult.stdout"><code class="docutils literal notranslate"><span class="pre">ProbeResult.stdout</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.ProbeResult.stderr"><code class="docutils literal notranslate"><span class="pre">ProbeResult.stderr</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.ProbeResult.ok"><code class="docutils literal notranslate"><span class="pre">ProbeResult.ok</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.ProbeResult.has"><code class="docutils literal notranslate"><span class="pre">ProbeResult.has()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.ProbeResult.__init__"><code class="docutils literal notranslate"><span class="pre">ProbeResult.__init__()</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.SSHResult"><code class="docutils literal notranslate"><span class="pre">SSHResult</span></code></a><ul>
 <li class="toctree-l3"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.SSHResult.returncode"><code class="docutils literal notranslate"><span class="pre">SSHResult.returncode</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.SSHResult.stdout"><code class="docutils literal notranslate"><span class="pre">SSHResult.stdout</span></code></a></li>
@@ -95,6 +107,8 @@
 <li class="toctree-l2"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.copy_from"><code class="docutils literal notranslate"><span class="pre">copy_from()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.copy_to"><code class="docutils literal notranslate"><span class="pre">copy_to()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.exec_remote"><code class="docutils literal notranslate"><span class="pre">exec_remote()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.probe_remote"><code class="docutils literal notranslate"><span class="pre">probe_remote()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.sync_dir"><code class="docutils literal notranslate"><span class="pre">sync_dir()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.setup"><code class="docutils literal notranslate"><span class="pre">setup()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.remove"><code class="docutils literal notranslate"><span class="pre">remove()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/scitex_ssh.html#scitex_ssh.status"><code class="docutils literal notranslate"><span class="pre">status()</span></code></a></li>
@@ -119,7 +133,7 @@
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
       <li class="breadcrumb-item active">How It Works</li>
       <li class="wy-breadcrumbs-aside">
-              <a href="https://github.com/ywatanabe1989/scitex-ssh/blob/main/docs/sphinx/how-it-works.rst" class="fa fa-github"> Edit on GitHub</a>
+              <a href="https://github.com/scitex-ai/scitex-ssh/blob/main/docs/sphinx/how-it-works.rst" class="fa fa-github"> Edit on GitHub</a>
       </li>
   </ul>
   <hr/>
@@ -218,11 +232,11 @@ the following systemd unit file is created:</p>
 
 <span class="k">[Service]</span>
 <span class="na">User</span><span class="o">=</span><span class="s">&lt;your-username&gt;</span>
-<span class="na">Environment</span><span class="o">=</span><span class="s">&quot;AUTOSSH_GATETIME=0&quot;</span>
+<span class="na">Environment</span><span class="o">=</span><span class="s">"AUTOSSH_GATETIME=0"</span>
 <span class="na">ExecStart</span><span class="o">=</span><span class="s">/usr/bin/autossh -M 0 -N </span>\
-<span class="w">    </span><span class="s">-o &quot;PubkeyAuthentication=yes&quot; </span>\
-<span class="w">    </span><span class="s">-o &quot;PasswordAuthentication=no&quot; </span>\
-<span class="w">    </span><span class="s">-i /home/&lt;user&gt;/.ssh/id_rsa </span>\
+<span class="w">    </span><span class="s">-o "PubkeyAuthentication=yes" </span>\
+<span class="w">    </span><span class="s">-o "PasswordAuthentication=no" </span>\
+<span class="w">    </span><span class="s">-i /path/to/ssh/private-key </span>\
 <span class="w">    </span><span class="s">-R 2222:localhost:22 user@bastion</span>
 <span class="na">RestartSec</span><span class="o">=</span><span class="s">3</span>
 <span class="na">Restart</span><span class="o">=</span><span class="s">always</span>
@@ -327,12 +341,12 @@ in <code class="docutils literal notranslate"><span class="pre">/etc/systemd/sys
 can run autossh directly from your shell profile without systemd. Add to <code class="docutils literal notranslate"><span class="pre">~/.bashrc</span></code>:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Persistent reverse tunnel without sudo — starts on every login</span>
 <span class="c1"># Checks if tunnel is already running before starting</span>
-<span class="k">if</span><span class="w"> </span>!<span class="w"> </span>pgrep<span class="w"> </span>-f<span class="w"> </span><span class="s2">&quot;autossh.*-R 2222:localhost:22&quot;</span><span class="w"> </span>&gt;<span class="w"> </span>/dev/null<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="k">if</span><span class="w"> </span>!<span class="w"> </span>pgrep<span class="w"> </span>-f<span class="w"> </span><span class="s2">"autossh.*-R 2222:localhost:22"</span><span class="w"> </span>&gt;<span class="w"> </span>/dev/null<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">    </span>autossh<span class="w"> </span>-M<span class="w"> </span><span class="m">0</span><span class="w"> </span>-f<span class="w"> </span>-N<span class="w"> </span><span class="se">\</span>
-<span class="w">        </span>-o<span class="w"> </span><span class="s2">&quot;PubkeyAuthentication=yes&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">        </span>-o<span class="w"> </span><span class="s2">&quot;PasswordAuthentication=no&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">        </span>-o<span class="w"> </span><span class="s2">&quot;ServerAliveInterval=30&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">        </span>-o<span class="w"> </span><span class="s2">&quot;ServerAliveCountMax=3&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">        </span>-o<span class="w"> </span><span class="s2">"PubkeyAuthentication=yes"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">        </span>-o<span class="w"> </span><span class="s2">"PasswordAuthentication=no"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">        </span>-o<span class="w"> </span><span class="s2">"ServerAliveInterval=30"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">        </span>-o<span class="w"> </span><span class="s2">"ServerAliveCountMax=3"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">        </span>-i<span class="w"> </span>~/.ssh/id_rsa<span class="w"> </span><span class="se">\</span>
 <span class="w">        </span>-R<span class="w"> </span><span class="m">2222</span>:localhost:22<span class="w"> </span>user@bastion.example.com
 <span class="k">fi</span>
@@ -377,27 +391,27 @@ can run autossh directly from your shell profile without systemd. Add to <code c
 sudo or systemd:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Option 1: screen (detaches from terminal)</span>
 screen<span class="w"> </span>-dmS<span class="w"> </span>tunnel<span class="w"> </span>autossh<span class="w"> </span>-M<span class="w"> </span><span class="m">0</span><span class="w"> </span>-N<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>-o<span class="w"> </span><span class="s2">&quot;ServerAliveInterval=30&quot;</span><span class="w"> </span>-o<span class="w"> </span><span class="s2">&quot;ServerAliveCountMax=3&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-o<span class="w"> </span><span class="s2">"ServerAliveInterval=30"</span><span class="w"> </span>-o<span class="w"> </span><span class="s2">"ServerAliveCountMax=3"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>-i<span class="w"> </span>~/.ssh/id_rsa<span class="w"> </span>-R<span class="w"> </span><span class="m">2222</span>:localhost:22<span class="w"> </span>user@bastion.example.com
 
 <span class="c1"># Reattach:  screen -r tunnel</span>
 <span class="c1"># Kill:      screen -S tunnel -X quit</span>
 
 <span class="c1"># Option 2: tmux</span>
-tmux<span class="w"> </span>new-session<span class="w"> </span>-d<span class="w"> </span>-s<span class="w"> </span>tunnel<span class="w"> </span><span class="s2">&quot;autossh -M 0 -N \</span>
+tmux<span class="w"> </span>new-session<span class="w"> </span>-d<span class="w"> </span>-s<span class="w"> </span>tunnel<span class="w"> </span><span class="s2">"autossh -M 0 -N \</span>
 <span class="s2">    -o ServerAliveInterval=30 -o ServerAliveCountMax=3 \</span>
-<span class="s2">    -i ~/.ssh/id_rsa -R 2222:localhost:22 user@bastion.example.com&quot;</span>
+<span class="s2">    -i ~/.ssh/id_rsa -R 2222:localhost:22 user@bastion.example.com"</span>
 
 <span class="c1"># Reattach:  tmux attach -t tunnel</span>
 <span class="c1"># Kill:      tmux kill-session -t tunnel</span>
 
 <span class="c1"># Option 3: nohup (simplest)</span>
 nohup<span class="w"> </span>autossh<span class="w"> </span>-M<span class="w"> </span><span class="m">0</span><span class="w"> </span>-N<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>-o<span class="w"> </span><span class="s2">&quot;ServerAliveInterval=30&quot;</span><span class="w"> </span>-o<span class="w"> </span><span class="s2">&quot;ServerAliveCountMax=3&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-o<span class="w"> </span><span class="s2">"ServerAliveInterval=30"</span><span class="w"> </span>-o<span class="w"> </span><span class="s2">"ServerAliveCountMax=3"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>-i<span class="w"> </span>~/.ssh/id_rsa<span class="w"> </span>-R<span class="w"> </span><span class="m">2222</span>:localhost:22<span class="w"> </span>user@bastion.example.com<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>&gt;<span class="w"> </span>/dev/null<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">&amp;</span>
 
-<span class="c1"># Kill:      pkill -f &quot;autossh.*-R 2222:localhost:22&quot;</span>
+<span class="c1"># Kill:      pkill -f "autossh.*-R 2222:localhost:22"</span>
 </pre></div>
 </div>
 <div class="admonition tip">
@@ -405,7 +419,7 @@ nohup<span class="w"> </span>autossh<span class="w"> </span>-M<span class="w"> <
 <p>To survive reboots without sudo, add the command to a cron <code class="docutils literal notranslate"><span class="pre">&#64;reboot</span></code> job:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>crontab<span class="w"> </span>-e
 <span class="c1"># Add this line:</span>
-@reboot<span class="w"> </span>autossh<span class="w"> </span>-M<span class="w"> </span><span class="m">0</span><span class="w"> </span>-f<span class="w"> </span>-N<span class="w"> </span>-o<span class="w"> </span><span class="s2">&quot;ServerAliveInterval=30&quot;</span><span class="w"> </span>-o<span class="w"> </span><span class="s2">&quot;ServerAliveCountMax=3&quot;</span><span class="w"> </span>-i<span class="w"> </span>~/.ssh/id_rsa<span class="w"> </span>-R<span class="w"> </span><span class="m">2222</span>:localhost:22<span class="w"> </span>user@bastion.example.com
+@reboot<span class="w"> </span>autossh<span class="w"> </span>-M<span class="w"> </span><span class="m">0</span><span class="w"> </span>-f<span class="w"> </span>-N<span class="w"> </span>-o<span class="w"> </span><span class="s2">"ServerAliveInterval=30"</span><span class="w"> </span>-o<span class="w"> </span><span class="s2">"ServerAliveCountMax=3"</span><span class="w"> </span>-i<span class="w"> </span>~/.ssh/id_rsa<span class="w"> </span>-R<span class="w"> </span><span class="m">2222</span>:localhost:22<span class="w"> </span>user@bastion.example.com
 </pre></div>
 </div>
 </div>
@@ -459,9 +473,9 @@ nohup<span class="w"> </span>autossh<span class="w"> </span>-M<span class="w"> <
 <p>If you have sudo access but prefer not to install Python, use the shell scripts directly:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Download the scripts (one-time)</span>
 curl<span class="w"> </span>-o<span class="w"> </span>~/.local/bin/setup-autossh-service.sh<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>https://raw.githubusercontent.com/ywatanabe1989/scitex-ssh/main/src/scitex_ssh/scripts/setup-autossh-service.sh
+<span class="w">  </span>https://raw.githubusercontent.com/scitex-ai/scitex-ssh/main/src/scitex_ssh/scripts/setup-autossh-service.sh
 curl<span class="w"> </span>-o<span class="w"> </span>~/.local/bin/remove-autossh-service.sh<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>https://raw.githubusercontent.com/ywatanabe1989/scitex-ssh/main/src/scitex_ssh/scripts/remove-autossh-service.sh
+<span class="w">  </span>https://raw.githubusercontent.com/scitex-ai/scitex-ssh/main/src/scitex_ssh/scripts/remove-autossh-service.sh
 chmod<span class="w"> </span>+x<span class="w"> </span>~/.local/bin/setup-autossh-service.sh<span class="w"> </span>~/.local/bin/remove-autossh-service.sh
 
 <span class="c1"># Usage (requires sudo for systemd operations)</span>
@@ -483,7 +497,7 @@ remove-autossh-service.sh<span class="w"> </span>-p<span class="w"> </span><span
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024-2026, Yusuke Watanabe.</p>
+    <p>&#169; Copyright 2024-2027, SciTeX.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

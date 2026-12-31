@@ -255,8 +255,8 @@ def tunnel_render_argv(profile, as_json):
     Example:
       $ scitex-ssh tunnel render-argv --profile '{"direction":"forward",
           "listen":{"host":"127.0.0.1","port":4000},
-          "target":{"host":"spartan-gpu-a017","port":4000},"via":"spartan"}'
-      ssh -N -o ExitOnForwardFailure=yes ... -L 127.0.0.1:4000:spartan-gpu-a017:4000 spartan
+          "target":{"host":"compute.example.com","port":4000},"via":"login.example.com"}'
+      ssh -N -o ExitOnForwardFailure=yes ... -L 127.0.0.1:4000:compute.example.com:4000 login.example.com
     """
     import json as _json
 
@@ -288,8 +288,7 @@ def tunnel_render_argv(profile, as_json):
 )
 @click.option(
     "--via",
-    default="spartan",
-    show_default=True,
+    required=True,
     help="Stable SSH login alias to connect to (the discovery node resolves on ITS network).",
 )
 @click.option("--via-user", default=None, help="SSH user for --via.")
@@ -344,9 +343,9 @@ def tunnel_forward(
     node — the restart IS the re-point (no loop here).
 
     \b
-    Example (as a supervisor command for the ephemeral qwen node):
-      $ scitex-ssh tunnel forward --discovery /data/.../qwen-endpoint.json
-      $ scitex-ssh tunnel forward --discovery ./qwen-endpoint.json --dry-run
+    Example (as a supervisor command for a service on a compute node):
+      $ scitex-ssh tunnel forward --discovery ./endpoint.json --via login.example.com
+      $ scitex-ssh tunnel forward --discovery ./endpoint.json --via login.example.com --dry-run
     """
     from scitex_ssh._tunnel_forward import (
         DiscoveryError,

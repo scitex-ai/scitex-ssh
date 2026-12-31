@@ -107,7 +107,7 @@ the following systemd unit file is created:
     ExecStart=/usr/bin/autossh -M 0 -N \
         -o "PubkeyAuthentication=yes" \
         -o "PasswordAuthentication=no" \
-        -i /home/<user>/.ssh/id_rsa \
+        -i /path/to/ssh/private-key \
         -R 2222:localhost:22 user@bastion
     RestartSec=3
     Restart=always
@@ -309,9 +309,9 @@ If you have sudo access but prefer not to install Python, use the shell scripts 
 
     # Download the scripts (one-time)
     curl -o ~/.local/bin/setup-autossh-service.sh \
-      https://raw.githubusercontent.com/ywatanabe1989/scitex-ssh/main/src/scitex_ssh/scripts/setup-autossh-service.sh
+      https://raw.githubusercontent.com/scitex-ai/scitex-ssh/main/src/scitex_ssh/scripts/setup-autossh-service.sh
     curl -o ~/.local/bin/remove-autossh-service.sh \
-      https://raw.githubusercontent.com/ywatanabe1989/scitex-ssh/main/src/scitex_ssh/scripts/remove-autossh-service.sh
+      https://raw.githubusercontent.com/scitex-ai/scitex-ssh/main/src/scitex_ssh/scripts/remove-autossh-service.sh
     chmod +x ~/.local/bin/setup-autossh-service.sh ~/.local/bin/remove-autossh-service.sh
 
     # Usage (requires sudo for systemd operations)

@@ -5,15 +5,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>scitex_ssh._allowlist &mdash; SciTeX SSH v1.0.1</title>
+  <title>scitex_ssh._allowlist &mdash; SciTeX SSH v1.3.0</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=292eb321"></script>
+      <script src="../../_static/documentation_options.js?v=96647119"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -80,6 +81,17 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../api/scitex_ssh.html">scitex_ssh</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.PolicyError"><code class="docutils literal notranslate"><span class="pre">PolicyError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.ProbeResult"><code class="docutils literal notranslate"><span class="pre">ProbeResult</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.ProbeResult.reachable"><code class="docutils literal notranslate"><span class="pre">ProbeResult.reachable</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.ProbeResult.capabilities"><code class="docutils literal notranslate"><span class="pre">ProbeResult.capabilities</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.ProbeResult.returncode"><code class="docutils literal notranslate"><span class="pre">ProbeResult.returncode</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.ProbeResult.stdout"><code class="docutils literal notranslate"><span class="pre">ProbeResult.stdout</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.ProbeResult.stderr"><code class="docutils literal notranslate"><span class="pre">ProbeResult.stderr</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.ProbeResult.ok"><code class="docutils literal notranslate"><span class="pre">ProbeResult.ok</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.ProbeResult.has"><code class="docutils literal notranslate"><span class="pre">ProbeResult.has()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.ProbeResult.__init__"><code class="docutils literal notranslate"><span class="pre">ProbeResult.__init__()</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.SSHResult"><code class="docutils literal notranslate"><span class="pre">SSHResult</span></code></a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.SSHResult.returncode"><code class="docutils literal notranslate"><span class="pre">SSHResult.returncode</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.SSHResult.stdout"><code class="docutils literal notranslate"><span class="pre">SSHResult.stdout</span></code></a></li>
@@ -92,6 +104,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.copy_from"><code class="docutils literal notranslate"><span class="pre">copy_from()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.copy_to"><code class="docutils literal notranslate"><span class="pre">copy_to()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.exec_remote"><code class="docutils literal notranslate"><span class="pre">exec_remote()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.probe_remote"><code class="docutils literal notranslate"><span class="pre">probe_remote()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.sync_dir"><code class="docutils literal notranslate"><span class="pre">sync_dir()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.setup"><code class="docutils literal notranslate"><span class="pre">setup()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.remove"><code class="docutils literal notranslate"><span class="pre">remove()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/scitex_ssh.html#scitex_ssh.status"><code class="docutils literal notranslate"><span class="pre">status()</span></code></a></li>
@@ -126,7 +140,7 @@
            <div itemprop="articleBody">
              
   <h1>Source code for scitex_ssh._allowlist</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Per-host policy for gating sensitive features (currently: tunnels).</span>
+<span></span><span class="sd">"""Per-host policy for gating sensitive features (currently: tunnels).</span>
 
 <span class="sd">Config file resolution (first that exists wins):</span>
 <span class="sd">  $SCITEX_SSH_CONFIG  -&gt;  ~/.scitex/ssh/config.yaml</span>
@@ -137,10 +151,10 @@
 <span class="sd">  hosts:</span>
 <span class="sd">    mba:    {tunnels: allow}</span>
 <span class="sd">    nas:    {tunnels: allow}</span>
-<span class="sd">    spartan: {tunnels: deny}</span>
+<span class="sd">    login.example.com: {tunnels: deny}</span>
 
 <span class="sd">If no config file exists: default policy is `deny` (fail-closed).</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
@@ -151,24 +165,24 @@
 <span class="c1">#: Default config location. Overridable per-call via the $SCITEX_SSH_CONFIG</span>
 <span class="c1">#: environment variable (see `config_path()`), matching the precedence chain</span>
 <span class="c1">#: advertised in the CLI `--help`.</span>
-<span class="n">CONFIG_PATH</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">&quot;.scitex&quot;</span> <span class="o">/</span> <span class="s2">&quot;ssh&quot;</span> <span class="o">/</span> <span class="s2">&quot;config.yaml&quot;</span>
+<span class="n">CONFIG_PATH</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">".scitex"</span> <span class="o">/</span> <span class="s2">"ssh"</span> <span class="o">/</span> <span class="s2">"config.yaml"</span>
 
 
 <div class="viewcode-block" id="PolicyError">
 <a class="viewcode-back" href="../../api/scitex_ssh.html#scitex_ssh.PolicyError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">PolicyError</span><span class="p">(</span><span class="ne">RuntimeError</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Raised when an action is denied by the allowlist.&quot;&quot;&quot;</span></div>
+<span class="w">    </span><span class="sd">"""Raised when an action is denied by the allowlist."""</span></div>
 
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">config_path</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Resolve the active config path.</span>
+<span class="w">    </span><span class="sd">"""Resolve the active config path.</span>
 
 <span class="sd">    `$SCITEX_SSH_CONFIG` takes precedence over the default</span>
 <span class="sd">    `~/.scitex/ssh/config.yaml`. Resolved at call time so the environment</span>
 <span class="sd">    can be set after import (and so tests can point at a tmp config).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">env</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;SCITEX_SSH_CONFIG&quot;</span><span class="p">)</span>
+<span class="sd">    """</span>
+    <span class="n">env</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"SCITEX_SSH_CONFIG"</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">env</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="n">env</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">CONFIG_PATH</span>
@@ -182,11 +196,11 @@
 
 <span class="k">def</span><span class="w"> </span><span class="nf">is_allowed</span><span class="p">(</span>
     <span class="n">host</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-    <span class="n">feature</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;tunnels&quot;</span><span class="p">],</span>
+    <span class="n">feature</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"tunnels"</span><span class="p">],</span>
     <span class="o">*</span><span class="p">,</span>
     <span class="n">config_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return True iff `host` is allowed to use `feature`.</span>
+<span class="w">    </span><span class="sd">"""Return True iff `host` is allowed to use `feature`.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -195,22 +209,22 @@
 <span class="sd">        by ``config_path()`` (``$SCITEX_SSH_CONFIG`` then</span>
 <span class="sd">        ``~/.scitex/ssh/config.yaml``). Used by tests to point at a real</span>
 <span class="sd">        config in ``tmp_path`` without patching module globals.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">resolved</span> <span class="o">=</span> <span class="n">config_path</span> <span class="k">if</span> <span class="n">config_path</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_resolve_config_path</span><span class="p">()</span>
     <span class="n">cfg</span> <span class="o">=</span> <span class="n">_load</span><span class="p">(</span><span class="n">resolved</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">cfg</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">return</span> <span class="kc">False</span>  <span class="c1"># fail-closed when no config</span>
-    <span class="n">hosts</span> <span class="o">=</span> <span class="n">cfg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;hosts&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
+    <span class="n">hosts</span> <span class="o">=</span> <span class="n">cfg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"hosts"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
     <span class="n">host_cfg</span> <span class="o">=</span> <span class="n">hosts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">host</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
     <span class="k">if</span> <span class="n">feature</span> <span class="ow">in</span> <span class="n">host_cfg</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">host_cfg</span><span class="p">[</span><span class="n">feature</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;allow&quot;</span>
-    <span class="n">default_cfg</span> <span class="o">=</span> <span class="n">cfg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;default&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
-    <span class="k">return</span> <span class="n">default_cfg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">feature</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;allow&quot;</span>
+        <span class="k">return</span> <span class="n">host_cfg</span><span class="p">[</span><span class="n">feature</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"allow"</span>
+    <span class="n">default_cfg</span> <span class="o">=</span> <span class="n">cfg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
+    <span class="k">return</span> <span class="n">default_cfg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">feature</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"allow"</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">require</span><span class="p">(</span>
     <span class="n">host</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-    <span class="n">feature</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;tunnels&quot;</span><span class="p">],</span>
+    <span class="n">feature</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"tunnels"</span><span class="p">],</span>
     <span class="o">*</span><span class="p">,</span>
     <span class="n">config_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -219,9 +233,9 @@
             <span class="n">config_path</span> <span class="k">if</span> <span class="n">config_path</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_resolve_config_path</span><span class="p">()</span>
         <span class="p">)</span>
         <span class="k">raise</span> <span class="n">PolicyError</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;feature </span><span class="si">{</span><span class="n">feature</span><span class="si">!r}</span><span class="s2"> is not allowed for host </span><span class="si">{</span><span class="n">host</span><span class="si">!r}</span><span class="s2">. &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;Edit </span><span class="si">{</span><span class="n">path_for_msg</span><span class="si">}</span><span class="s2"> to add &#39;hosts.</span><span class="si">{</span><span class="n">host</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">feature</span><span class="si">}</span><span class="s2">: allow&#39; &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;if your environment permits it.&quot;</span>
+            <span class="sa">f</span><span class="s2">"feature </span><span class="si">{</span><span class="n">feature</span><span class="si">!r}</span><span class="s2"> is not allowed for host </span><span class="si">{</span><span class="n">host</span><span class="si">!r}</span><span class="s2">. "</span>
+            <span class="sa">f</span><span class="s2">"Edit </span><span class="si">{</span><span class="n">path_for_msg</span><span class="si">}</span><span class="s2"> to add 'hosts.</span><span class="si">{</span><span class="n">host</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">feature</span><span class="si">}</span><span class="s2">: allow' "</span>
+            <span class="sa">f</span><span class="s2">"if your environment permits it."</span>
         <span class="p">)</span>
 
 
@@ -247,7 +261,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024-2026, Yusuke Watanabe.</p>
+    <p>&#169; Copyright 2024-2027, SciTeX.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
