@@ -22,12 +22,12 @@ from scitex_ssh._tunnel_render import (
 
 
 def _qwen_forward() -> TunnelSpec:
-    """The canonical ephemeral-node forward tunnel (qwen on a Spartan node)."""
+    """The canonical ephemeral-node forward tunnel (service on a cluster compute node)."""
     return TunnelSpec(
         direction="forward",
         listen=Endpoint("127.0.0.1", 4000),
-        target=Endpoint("spartan-gpu-a017", 4000),
-        via="spartan",
+        target=Endpoint("compute.example.com", 4000),
+        via="login.example.com",
     )
 
 
@@ -64,7 +64,7 @@ class TestForwardRendering:
         # Act
         argv = render_argv(spec)
         # Assert
-        assert argv[argv.index("-L") + 1] == "127.0.0.1:4000:spartan-gpu-a017:4000"
+        assert argv[argv.index("-L") + 1] == "127.0.0.1:4000:compute.example.com:4000"
 
     def test_destination_is_via_and_last(self):
         # Arrange
@@ -72,7 +72,7 @@ class TestForwardRendering:
         # Act
         argv = render_argv(spec)
         # Assert
-        assert argv[-1] == "spartan"
+        assert argv[-1] == "login.example.com"
 
     def test_no_proxyjump_when_jump_absent(self):
         # Arrange
@@ -137,7 +137,7 @@ class TestOptionalFields:
             direction="forward",
             listen=Endpoint("127.0.0.1", 4000),
             target=Endpoint("node", 4000),
-            via="spartan",
+            via="login.example.com",
             jump="user@bastion:2222",
         )
         # Act
@@ -151,13 +151,13 @@ class TestOptionalFields:
             direction="forward",
             listen=Endpoint("127.0.0.1", 4000),
             target=Endpoint("node", 4000),
-            via="spartan",
+            via="login.example.com",
             jump="user@bastion:2222",
         )
         # Act
         argv = render_argv(spec)
         # Assert
-        assert argv[-1] == "spartan"
+        assert argv[-1] == "login.example.com"
 
     def test_via_user_prefixes_destination(self):
         # Arrange
@@ -165,13 +165,13 @@ class TestOptionalFields:
             direction="forward",
             listen=Endpoint("127.0.0.1", 4000),
             target=Endpoint("node", 4000),
-            via="spartan",
-            via_user="ywatanabe",
+            via="login.example.com",
+            via_user="ssh-user",
         )
         # Act
         argv = render_argv(spec)
         # Assert
-        assert argv[-1] == "ywatanabe@spartan"
+        assert argv[-1] == "ssh-user@login.example.com"
 
     def test_via_port_renders_dash_p(self):
         # Arrange
@@ -179,7 +179,7 @@ class TestOptionalFields:
             direction="forward",
             listen=Endpoint("127.0.0.1", 4000),
             target=Endpoint("node", 4000),
-            via="spartan",
+            via="login.example.com",
             via_port=2222,
         )
         # Act
@@ -193,7 +193,7 @@ class TestOptionalFields:
             direction="forward",
             listen=Endpoint("127.0.0.1", 4000),
             target=Endpoint("node", 4000),
-            via="spartan",
+            via="login.example.com",
             identity="~/.ssh/id_ed25519",
         )
         # Act
@@ -207,7 +207,7 @@ class TestOptionalFields:
             direction="forward",
             listen=Endpoint("127.0.0.1", 4000),
             target=Endpoint("node", 4000),
-            via="spartan",
+            via="login.example.com",
             ssh_opts={"StrictHostKeyChecking": "no"},
         )
         # Act
@@ -221,7 +221,7 @@ class TestOptionalFields:
             direction="forward",
             listen=Endpoint("127.0.0.1", 4000),
             target=Endpoint("node", 4000),
-            via="spartan",
+            via="login.example.com",
             ssh_opts={"StrictHostKeyChecking": "no"},
         )
         # Act
@@ -235,7 +235,7 @@ class TestOptionalFields:
             direction="forward",
             listen=Endpoint("127.0.0.1", 4000),
             target=Endpoint("node", 4000),
-            via="spartan",
+            via="login.example.com",
             extra_argv=("-4",),
         )
         # Act
@@ -249,7 +249,7 @@ class TestOptionalFields:
             direction="forward",
             listen=Endpoint("127.0.0.1", 4000),
             target=Endpoint("node", 4000),
-            via="spartan",
+            via="login.example.com",
             extra_argv=("-4",),
         )
         # Act
@@ -265,7 +265,7 @@ class TestValidation:
             direction="sideways",
             listen=Endpoint("127.0.0.1", 4000),
             target=Endpoint("node", 4000),
-            via="spartan",
+            via="login.example.com",
         )
         # Act
         ctx = pytest.raises(ValueError, match="direction")
@@ -294,8 +294,8 @@ class TestFromDict:
         d = {
             "direction": "forward",
             "listen": {"host": "127.0.0.1", "port": 4000},
-            "target": {"host": "spartan-gpu-a017", "port": 4000},
-            "via": "spartan",
+            "target": {"host": "compute.example.com", "port": 4000},
+            "via": "login.example.com",
         }
         # Act
         argv = render_argv(TunnelSpec.from_dict(d))
@@ -307,7 +307,7 @@ class TestFromDict:
         d = {
             "direction": "forward",
             "listen": {"host": "127.0.0.1", "port": 4000},
-            "via": "spartan",
+            "via": "login.example.com",
         }
         # Act
         ctx = pytest.raises(ValueError, match="target")

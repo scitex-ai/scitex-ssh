@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://scitex.ai">
-    <img src="docs/scitex-icon-navy-inverted.png" alt="SciTeX" width="80">
+    <img src="docs/scitex-icon-navy-inverted.png" alt="SciTeX" width="120">
   </a>
 </p>
 
@@ -16,11 +16,11 @@
 <p align="center">
   <a href="https://pypi.org/project/scitex-ssh/"><img src="https://img.shields.io/pypi/v/scitex-ssh?label=pypi" alt="pypi"></a>
   <a href="https://pypi.org/project/scitex-ssh/"><img src="https://img.shields.io/pypi/pyversions/scitex-ssh?label=python" alt="python"></a>
-  <a href="https://github.com/ywatanabe1989/scitex-ssh/actions/workflows/rtd-sphinx-build-on-ubuntu-latest.yml"><img src="https://img.shields.io/github/actions/workflow/status/ywatanabe1989/scitex-ssh/rtd-sphinx-build-on-ubuntu-latest.yml?branch=develop&label=docs" alt="docs"></a>
+  <a href="https://github.com/scitex-ai/scitex-ssh/actions/workflows/rtd-sphinx-build-on-ubuntu-latest.yml"><img src="https://img.shields.io/github/actions/workflow/status/scitex-ai/scitex-ssh/rtd-sphinx-build-on-ubuntu-latest.yml?branch=develop&label=docs" alt="docs"></a>
 </p>
 <p align="center">
-  <a href="https://github.com/ywatanabe1989/scitex-ssh/actions/workflows/pytest-matrix-on-ubuntu-py3-11-3-12-3-13.yml"><img src="https://img.shields.io/github/actions/workflow/status/ywatanabe1989/scitex-ssh/pytest-matrix-on-ubuntu-py3-11-3-12-3-13.yml?branch=develop&label=tests" alt="tests"></a>
-  <a href="https://codecov.io/gh/ywatanabe1989/scitex-ssh"><img src="https://img.shields.io/codecov/c/github/ywatanabe1989/scitex-ssh/develop?label=cov" alt="cov"></a>
+  <a href="https://github.com/scitex-ai/scitex-ssh/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/scitex-ai/scitex-ssh/ci.yml?branch=develop&label=tests" alt="tests"></a>
+  <a href="https://codecov.io/gh/scitex-ai/scitex-ssh"><img src="https://img.shields.io/codecov/c/github/scitex-ai/scitex-ssh/develop?label=cov" alt="cov"></a>
 </p>
 <!-- scitex-badges:end -->
 
@@ -194,9 +194,9 @@ If you have sudo access but prefer not to install Python, use the shell scripts 
 ```bash
 # Download the scripts (one-time)
 curl -o ~/.local/bin/setup-autossh-service.sh \
-  https://raw.githubusercontent.com/ywatanabe1989/scitex-ssh/main/src/scitex_ssh/scripts/setup-autossh-service.sh
+  https://raw.githubusercontent.com/scitex-ai/scitex-ssh/main/src/scitex_ssh/scripts/setup-autossh-service.sh
 curl -o ~/.local/bin/remove-autossh-service.sh \
-  https://raw.githubusercontent.com/ywatanabe1989/scitex-ssh/main/src/scitex_ssh/scripts/remove-autossh-service.sh
+  https://raw.githubusercontent.com/scitex-ai/scitex-ssh/main/src/scitex_ssh/scripts/remove-autossh-service.sh
 chmod +x ~/.local/bin/setup-autossh-service.sh ~/.local/bin/remove-autossh-service.sh
 
 # Usage (requires sudo)
@@ -301,7 +301,7 @@ scitex-ssh skills list
 scitex-ssh skills get quick-start
 ```
 
-> **[Full skills directory](https://github.com/ywatanabe1989/scitex-ssh/tree/develop/src/scitex_ssh/_skills/scitex-ssh)**
+> **[Full skills directory](https://github.com/scitex-ai/scitex-ssh/tree/develop/src/scitex_ssh/_skills/scitex-ssh)**
 
 </details>
 
@@ -368,7 +368,7 @@ SciTeX follows the Four Freedoms for Scientific Research below, inspired by
 ---
 
 <p align="center">
-  <a href="https://scitex.ai" target="_blank"><img src="docs/scitex-icon-navy-inverted.png" alt="SciTeX" width="40"/></a>
+  <a href="https://scitex.ai"><img src="docs/scitex-icon-navy-inverted.png" alt="SciTeX" width="40"></a>
 </p>
 
 <!-- EOF -->

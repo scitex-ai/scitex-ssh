@@ -412,8 +412,8 @@ class TestTunnelRenderArgv:
     _QWEN = (
         '{"direction":"forward",'
         '"listen":{"host":"127.0.0.1","port":4000},'
-        '"target":{"host":"spartan-gpu-a017","port":4000},'
-        '"via":"spartan"}'
+        '"target":{"host":"compute.example.com","port":4000},'
+        '"via":"login.example.com"}'
     )
 
     def test_default_render_exits_zero(self):
@@ -438,7 +438,7 @@ class TestTunnelRenderArgv:
         # Act
         result = runner.invoke(main, ["tunnel", "render-argv", "--profile", self._QWEN])
         # Assert
-        assert "-L 127.0.0.1:4000:spartan-gpu-a017:4000" in result.output
+        assert "-L 127.0.0.1:4000:compute.example.com:4000" in result.output
 
     def test_default_render_ends_with_via_destination(self):
         # Arrange
@@ -446,7 +446,7 @@ class TestTunnelRenderArgv:
         # Act
         result = runner.invoke(main, ["tunnel", "render-argv", "--profile", self._QWEN])
         # Assert
-        assert result.output.strip().endswith(" spartan")
+        assert result.output.strip().endswith(" login.example.com")
 
     def test_as_json_emits_argv_array(self):
         # Arrange
@@ -466,7 +466,7 @@ class TestTunnelRenderArgv:
             main, ["tunnel", "render-argv", "--profile", "-"], input=self._QWEN
         )
         # Assert
-        assert "spartan-gpu-a017" in result.output
+        assert "compute.example.com" in result.output
 
     def test_invalid_json_exits_2(self):
         # Arrange
@@ -487,7 +487,7 @@ class TestTunnelRenderArgv:
     def test_missing_required_key_exits_2(self):
         # Arrange
         runner = CliRunner()
-        bad = '{"direction":"forward","listen":{"port":4000},"via":"spartan"}'
+        bad = '{"direction":"forward","listen":{"port":4000},"via":"login.example.com"}'
         # Act
         result = runner.invoke(main, ["tunnel", "render-argv", "--profile", bad])
         # Assert
@@ -496,7 +496,7 @@ class TestTunnelRenderArgv:
     def test_missing_required_key_reports_invalid_profile(self):
         # Arrange
         runner = CliRunner()
-        bad = '{"direction":"forward","listen":{"port":4000},"via":"spartan"}'
+        bad = '{"direction":"forward","listen":{"port":4000},"via":"login.example.com"}'
         # Act
         result = runner.invoke(main, ["tunnel", "render-argv", "--profile", bad])
         # Assert
@@ -507,11 +507,11 @@ class TestTunnelForward:
     """`tunnel forward`: discovery-file -> ssh forward command (via --dry-run)."""
 
     _DISCOVERY = {
-        "node": "spartan-gpgpu014",
+        "node": "compute.example.com",
         "litellm_port": 4000,
         "vllm_port": 8765,
-        "model": "qwen36-35b-a3b",
-        "key": "sk-clew-local",
+        "model": "example-model",
+        "key": "unused-example-value",
     }
 
     def _write(self, tmp_path):
@@ -524,7 +524,7 @@ class TestTunnelForward:
         runner = CliRunner()
         path = self._write(tmp_path)
         # Act
-        result = runner.invoke(main, ["tunnel", "forward", "--discovery", path, "--dry-run"])
+        result = runner.invoke(main, ["tunnel", "forward", "--discovery", path, "--via", "login.example.com", "--dry-run"])
         # Assert
         assert result.exit_code == 0
 
@@ -533,9 +533,9 @@ class TestTunnelForward:
         runner = CliRunner()
         path = self._write(tmp_path)
         # Act
-        result = runner.invoke(main, ["tunnel", "forward", "--discovery", path, "--dry-run"])
+        result = runner.invoke(main, ["tunnel", "forward", "--discovery", path, "--via", "login.example.com", "--dry-run"])
         # Assert
-        assert "-L 127.0.0.1:4000:spartan-gpgpu014:4000" in result.output
+        assert "-L 127.0.0.1:4000:compute.example.com:4000" in result.output
 
     def test_dry_run_uses_via_as_destination(self, tmp_path):
         # Arrange
@@ -544,19 +544,29 @@ class TestTunnelForward:
         # Act
         result = runner.invoke(
             main,
-            ["tunnel", "forward", "--discovery", path, "--via", "spartan", "--dry-run"],
+            ["tunnel", "forward", "--discovery", path, "--via", "login.example.com", "--dry-run"],
         )
         # Assert
-        assert result.output.strip().endswith(" spartan")
+        assert result.output.strip().endswith(" login.example.com")
 
     def test_missing_discovery_file_exits_1(self, tmp_path):
         # Arrange
         runner = CliRunner()
         missing = str(tmp_path / "nope.json")
         # Act
-        result = runner.invoke(main, ["tunnel", "forward", "--discovery", missing, "--dry-run"])
+        result = runner.invoke(main, ["tunnel", "forward", "--discovery", missing, "--via", "login.example.com", "--dry-run"])
         # Assert
         assert result.exit_code == 1
+
+
+    def test_missing_via_rejects_discovery(self, tmp_path):
+        # Arrange
+        runner = CliRunner()
+        path = self._write(tmp_path)
+        # Act
+        result = runner.invoke(main, ["tunnel", "forward", "--discovery", path, "--dry-run"])
+        # Assert
+        assert "Missing option '--via'" in result.output
 
 
 # EOF

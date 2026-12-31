@@ -5,17 +5,13 @@ after upgrading scitex-dev to refresh any pin in [dev].
 """
 
 import shutil
+from pathlib import Path
 
 import pytest
 
 
 def test_audit_all_clean():
     # Arrange
-    # Act
-    # Assert
-    # Arrange
-    # Act
-    # Assert
     if shutil.which("scitex-dev") is None:
         pytest.skip(
             "scitex-dev not installed — add `scitex-dev[cli-audit]` "
@@ -23,4 +19,7 @@ def test_audit_all_clean():
         )
     from scitex_dev.testing import audit_all_for_package
 
-    audit_all_for_package('scitex-ssh')
+    # Act
+    checkout = Path(__file__).resolve().parents[2]
+    # Assert
+    audit_all_for_package("scitex-ssh", path=checkout)

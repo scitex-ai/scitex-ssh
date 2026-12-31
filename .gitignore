@@ -81,3 +81,12 @@ GITIGNORED/
 .claude/
 .venv/
 /.worktrees/
+
+# Intermediate files excluded from the published documentation bundle
+src/*/_sphinx_html/.buildinfo
+src/*/_sphinx_html/.doctrees/
+src/*/_sphinx_html/_sources/
+src/*/_sphinx_html/**/*.woff*
+src/*/_sphinx_html/**/*.ttf
+src/*/_sphinx_html/**/*.eot
+src/*/_sphinx_html/**/*.otf

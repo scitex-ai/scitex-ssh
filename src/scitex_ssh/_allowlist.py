@@ -9,7 +9,7 @@ Schema:
   hosts:
     mba:    {tunnels: allow}
     nas:    {tunnels: allow}
-    spartan: {tunnels: deny}
+    login.example.com: {tunnels: deny}
 
 If no config file exists: default policy is `deny` (fail-closed).
 """

@@ -70,21 +70,21 @@ def test_host_explicitly_allowed_require_does_not_raise(cfg):
 
 def test_host_explicitly_denied_is_allowed_returns_false(cfg):
     # Arrange
-    cfg.write_text("default: {tunnels: allow}\nhosts:\n  spartan: {tunnels: deny}\n")
+    cfg.write_text("default: {tunnels: allow}\nhosts:\n  login.example.com: {tunnels: deny}\n")
     # Act
-    allowed = is_allowed("spartan", "tunnels")
+    allowed = is_allowed("login.example.com", "tunnels")
     # Assert
     assert allowed is False
 
 
 def test_host_explicitly_denied_require_raises_policyerror(cfg):
     # Arrange
-    cfg.write_text("default: {tunnels: allow}\nhosts:\n  spartan: {tunnels: deny}\n")
+    cfg.write_text("default: {tunnels: allow}\nhosts:\n  login.example.com: {tunnels: deny}\n")
     # Act
     ctx = pytest.raises(PolicyError)
     # Assert
     with ctx:
-        require("spartan", "tunnels")
+        require("login.example.com", "tunnels")
 
 
 def test_default_allow_permits_unlisted_host(cfg):
