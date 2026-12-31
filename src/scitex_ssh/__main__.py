@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# File: /home/ywatanabe/proj/scitex-ssh/src/scitex_ssh/__main__.py
 
 """Entry point for `python -m scitex_ssh`.
 

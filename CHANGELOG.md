@@ -7,6 +7,12 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.3.0] - 2027-01-01
+
+- Pass the SSH login host explicitly with `tunnel forward --via HOST` when using discovery.
+- Refresh the package's offline documentation and include its third-party license notices.
+- Build and inspect the PyPI archives on GitHub-hosted runners after the release pull request passes CI and CLA checks.
+
 ## [1.2.1] - 2026-11-12
 
 - Run release tests through the shared full native matrix. Verify the CI image

@@ -146,9 +146,9 @@ def sync_cmd(src, dest, exclude, delete, extra_opts, ssh_opts, dry_run, yes):
 
     \b
     Example:
-      $ scitex-ssh sync ~/.scitex/scholar/library/ spartan:~/.scitex/scholar/library/ \\
+      $ scitex-ssh sync ~/.scitex/scholar/library/ login.example.com:~/.scitex/scholar/library/ \\
           --exclude index.db --exclude '*.db-wal' --exclude '*.db-shm'
-      $ scitex-ssh sync spartan:~/data/ ./data/ --delete
+      $ scitex-ssh sync login.example.com:~/data/ ./data/ --delete
     """
     src_host, src_path = _split_host_path(src)
     dest_host, dest_path = _split_host_path(dest)
@@ -218,8 +218,8 @@ def probe_cmd(host, requires, ssh_opts, timeout, as_json):
 
     \b
     Example:
-      $ scitex-ssh probe spartan --requires apptainer --requires rsync
-      $ scitex-ssh probe spartan --json
+      $ scitex-ssh probe login.example.com --requires apptainer --requires rsync
+      $ scitex-ssh probe login.example.com --json
     """
     from scitex_ssh import probe_remote
 

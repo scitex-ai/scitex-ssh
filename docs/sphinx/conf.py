@@ -1,13 +1,13 @@
 """Sphinx configuration for SciTeX SSH documentation."""
 
-import os
 import sys
+from pathlib import Path
 
-sys.path.insert(0, os.path.abspath("../../src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
 project = "SciTeX SSH"
-copyright = "2024-2026, Yusuke Watanabe"
-author = "Yusuke Watanabe"
+copyright = "2024-2027, SciTeX"
+author = "SciTeX"
 
 try:
     from importlib.metadata import version as _get_version
@@ -62,12 +62,14 @@ html_theme_options = {
 }
 
 html_static_path = ["_static"]
+html_copy_source = False
+html_show_sourcelink = False
 html_title = f"{project} v{release}"
 html_short_title = project
 
 html_context = {
     "display_github": True,
-    "github_user": "ywatanabe1989",
+    "github_user": "scitex-ai",
     "github_repo": "scitex-ssh",
     "github_version": "main",
     "conf_py_path": "/docs/sphinx/",

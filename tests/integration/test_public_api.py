@@ -116,7 +116,7 @@ class TestSetup:
         # Arrange
         subprocess_shim.install("bash", rc=0, stdout="OK")
         # Act
-        result = scitex_ssh.setup(2222, "user@bastion", "/home/user/.ssh/id_rsa")
+        result = scitex_ssh.setup(2222, "user@bastion", "/example-user/.ssh/id_rsa")
         # Assert
         assert result["success"] is True
 
@@ -124,7 +124,7 @@ class TestSetup:
         # Arrange
         subprocess_shim.install("bash", rc=0, stdout="OK")
         # Act
-        result = scitex_ssh.setup(2222, "user@bastion", "/home/user/.ssh/id_rsa")
+        result = scitex_ssh.setup(2222, "user@bastion", "/example-user/.ssh/id_rsa")
         # Assert
         assert result["stdout"] == "OK"
 
@@ -132,7 +132,7 @@ class TestSetup:
         # Arrange
         subprocess_shim.install("bash", rc=0, stdout="OK")
         # Act
-        result = scitex_ssh.setup(2222, "user@bastion", "/home/user/.ssh/id_rsa")
+        result = scitex_ssh.setup(2222, "user@bastion", "/example-user/.ssh/id_rsa")
         # Assert
         assert result["stderr"] == ""
 

@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# File: /home/ywatanabe/proj/scitex-ssh/tests/examples/test_01_check_status.py
 
 """Smoke test for examples/01_check_status.sh.
 

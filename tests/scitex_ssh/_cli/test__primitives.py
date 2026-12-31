@@ -246,7 +246,7 @@ class TestSyncCmd:
         runner = CliRunner()
         # Act
         result = runner.invoke(
-            sync_cmd, ["./lib/", "spartan:~/lib/", "--dry-run"]
+            sync_cmd, ["./lib/", "login.example.com:~/lib/", "--dry-run"]
         )
         # Assert
         assert result.exit_code == 0
@@ -256,7 +256,7 @@ class TestSyncCmd:
         runner = CliRunner()
         # Act
         result = runner.invoke(
-            sync_cmd, ["./lib/", "spartan:~/lib/", "--dry-run"]
+            sync_cmd, ["./lib/", "login.example.com:~/lib/", "--dry-run"]
         )
         # Assert
         assert "push" in result.output
@@ -282,7 +282,7 @@ class TestSyncCmd:
         subprocess_shim.install("rsync", rc=0)
         runner = CliRunner()
         # Act
-        runner.invoke(sync_cmd, ["./lib/", "spartan:~/lib/"])
+        runner.invoke(sync_cmd, ["./lib/", "login.example.com:~/lib/"])
         # Assert
         assert subprocess_shim.call_count("rsync") == 1
 
@@ -291,10 +291,10 @@ class TestSyncCmd:
         subprocess_shim.install("rsync", rc=0)
         runner = CliRunner()
         # Act
-        runner.invoke(sync_cmd, ["./lib/", "spartan:~/lib/"])
+        runner.invoke(sync_cmd, ["./lib/", "login.example.com:~/lib/"])
         # Assert
         argv = subprocess_shim.argv("rsync")
-        assert argv[-2:] == ["./lib/", "spartan:~/lib/"]
+        assert argv[-2:] == ["./lib/", "login.example.com:~/lib/"]
 
     def test_exclude_options_reach_rsync(self, subprocess_shim):
         # Arrange
@@ -303,7 +303,7 @@ class TestSyncCmd:
         # Act
         runner.invoke(
             sync_cmd,
-            ["./lib/", "spartan:~/lib/", "--exclude", "index.db", "--exclude", "*.db-wal"],
+            ["./lib/", "login.example.com:~/lib/", "--exclude", "index.db", "--exclude", "*.db-wal"],
         )
         # Assert
         argv = subprocess_shim.argv("rsync")
@@ -314,7 +314,7 @@ class TestSyncCmd:
         subprocess_shim.install("rsync", rc=23, stderr="partial\n")
         runner = CliRunner()
         # Act
-        result = runner.invoke(sync_cmd, ["./lib/", "spartan:~/lib/"])
+        result = runner.invoke(sync_cmd, ["./lib/", "login.example.com:~/lib/"])
         # Assert
         assert result.exit_code == 23
 
@@ -327,7 +327,7 @@ class TestProbeCmd:
         )
         runner = CliRunner()
         # Act
-        result = runner.invoke(probe_cmd, ["spartan"])
+        result = runner.invoke(probe_cmd, ["login.example.com"])
         # Assert
         assert result.exit_code == 0
 
@@ -356,7 +356,7 @@ class TestProbeCmd:
         )
         runner = CliRunner()
         # Act
-        result = runner.invoke(probe_cmd, ["spartan", "--requires", "apptainer"])
+        result = runner.invoke(probe_cmd, ["login.example.com", "--requires", "apptainer"])
         # Assert
         assert result.exit_code == 1
 
@@ -367,7 +367,7 @@ class TestProbeCmd:
         )
         runner = CliRunner()
         # Act
-        result = runner.invoke(probe_cmd, ["spartan", "--requires", "apptainer"])
+        result = runner.invoke(probe_cmd, ["login.example.com", "--requires", "apptainer"])
         # Assert
         assert "apptainer" in result.output and "present" in result.output
 
@@ -379,12 +379,12 @@ class TestProbeCmd:
         runner = CliRunner()
         # Act
         result = runner.invoke(
-            probe_cmd, ["spartan", "--requires", "apptainer", "--json"]
+            probe_cmd, ["login.example.com", "--requires", "apptainer", "--json"]
         )
         # Assert
         payload = json.loads(result.output)
         assert payload == {
-            "host": "spartan",
+            "host": "login.example.com",
             "reachable": True,
             "capabilities": {"apptainer": True},
             "ok": True,
@@ -397,7 +397,7 @@ class TestProbeCmd:
         )
         runner = CliRunner()
         # Act
-        runner.invoke(probe_cmd, ["spartan", "--requires", "apptainer"])
+        runner.invoke(probe_cmd, ["login.example.com", "--requires", "apptainer"])
         # Assert
         assert "apptainer" in subprocess_shim.argv("ssh")[-1]
 

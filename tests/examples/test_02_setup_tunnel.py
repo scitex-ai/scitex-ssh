@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# File: /home/ywatanabe/proj/scitex-ssh/tests/examples/test_02_setup_tunnel.py
 
 """Smoke test for examples/02_setup_tunnel.sh.
 

@@ -24,10 +24,10 @@ Topology note (the detail that makes ephemeral endpoints work): with
 ``-L local:target_host:target_port``, ``target_host`` is resolved from the
 network of the DESTINATION host ssh connects to (``via``) — NOT from the
 local machine and NOT from a ``-J`` ProxyJump hop. So to reach an ephemeral
-Spartan compute node from off-cluster, ``via`` is the STABLE login alias
-(e.g. ``spartan``) and ``target`` is ``<compute-node>:<port>`` resolved on
-Spartan's internal net. ``jump`` (``-J``) is an optional, separate hop and
-is NOT a substitute for ``via``: ``ssh -J spartan -L …`` with no destination
+compute node from outside its cluster, ``via`` is the STABLE login alias
+(e.g. ``login.example.com``) and ``target`` is ``<compute-node>:<port>`` resolved on
+the cluster's internal network. ``jump`` (``-J``) is an optional, separate hop and
+is NOT a substitute for ``via``: ``ssh -J login.example.com -L …`` with no destination
 host is invalid.
 """
 

@@ -21,12 +21,12 @@ from scitex_ssh._tunnel_forward import (
 from scitex_ssh._tunnel_render import render_argv, render_command
 
 _DISCOVERY = {
-    "node": "spartan-gpgpu014",
+    "node": "compute.example.com",
     "litellm_port": 4000,
     "vllm_port": 8765,
-    "model": "qwen36-35b-a3b",
-    "key": "sk-clew-local",
-    "updated_at": "2026-07-05T17:00:00Z",
+    "model": "example-model",
+    "key": "unused-example-value",
+    "updated_at": "2026-01-01T00:00:00Z",
 }
 
 
@@ -42,7 +42,7 @@ class TestResolveForwardSpec:
         # Arrange
         path = _write_discovery(tmp_path)
         # Act
-        spec = resolve_forward_spec(path)
+        spec = resolve_forward_spec(path, via="login.example.com")
         # Assert
         assert spec.direction == "forward"
 
@@ -50,15 +50,15 @@ class TestResolveForwardSpec:
         # Arrange
         path = _write_discovery(tmp_path)
         # Act
-        spec = resolve_forward_spec(path)
+        spec = resolve_forward_spec(path, via="login.example.com")
         # Assert
-        assert spec.target.host == "spartan-gpgpu014"
+        assert spec.target.host == "compute.example.com"
 
     def test_target_port_from_litellm_field(self, tmp_path):
         # Arrange
         path = _write_discovery(tmp_path)
         # Act
-        spec = resolve_forward_spec(path)
+        spec = resolve_forward_spec(path, via="login.example.com")
         # Assert
         assert spec.target.port == 4000
 
@@ -66,7 +66,7 @@ class TestResolveForwardSpec:
         # Arrange
         path = _write_discovery(tmp_path)
         # Act
-        spec = resolve_forward_spec(path)
+        spec = resolve_forward_spec(path, via="login.example.com")
         # Assert
         assert spec.listen.port == 4000
 
@@ -74,15 +74,15 @@ class TestResolveForwardSpec:
         # Arrange
         path = _write_discovery(tmp_path)
         # Act
-        argv = render_argv(resolve_forward_spec(path, via="spartan"))
+        argv = render_argv(resolve_forward_spec(path, via="login.example.com"))
         # Assert
-        assert argv[-1] == "spartan"
+        assert argv[-1] == "login.example.com"
 
     def test_remote_port_override_wins(self, tmp_path):
         # Arrange
         path = _write_discovery(tmp_path)
         # Act
-        spec = resolve_forward_spec(path, remote_port=9999)
+        spec = resolve_forward_spec(path, via="login.example.com", remote_port=9999)
         # Assert
         assert spec.target.port == 9999
 
@@ -90,7 +90,7 @@ class TestResolveForwardSpec:
         # Arrange
         path = _write_discovery(tmp_path)
         # Act
-        spec = resolve_forward_spec(path, port_field="vllm_port")
+        spec = resolve_forward_spec(path, via="login.example.com", port_field="vllm_port")
         # Assert
         assert spec.target.port == 8765
 
@@ -98,14 +98,14 @@ class TestResolveForwardSpec:
         # Arrange
         path = _write_discovery(tmp_path)
         # Act
-        spec = resolve_forward_spec(path, local_port=4100)
+        spec = resolve_forward_spec(path, via="login.example.com", local_port=4100)
         # Assert
         assert spec.listen.port == 4100
 
     def test_forward_command_matches_render_command(self, tmp_path):
         # Arrange
         path = _write_discovery(tmp_path)
-        spec = resolve_forward_spec(path)
+        spec = resolve_forward_spec(path, via="login.example.com")
         # Act
         cmd = forward_command(spec)
         # Assert
@@ -149,7 +149,7 @@ class TestDiscoveryErrors:
         ctx = pytest.raises(DiscoveryError, match="node")
         # Assert
         with ctx:
-            resolve_forward_spec(path)
+            resolve_forward_spec(path, via="login.example.com")
 
     def test_missing_port_field_raises(self, tmp_path):
         # Arrange
@@ -158,7 +158,7 @@ class TestDiscoveryErrors:
         ctx = pytest.raises(DiscoveryError, match="port field")
         # Assert
         with ctx:
-            resolve_forward_spec(path)
+            resolve_forward_spec(path, via="login.example.com")
 
     def test_unknown_port_field_raises(self, tmp_path):
         # Arrange
@@ -167,7 +167,7 @@ class TestDiscoveryErrors:
         ctx = pytest.raises(DiscoveryError, match="unknown port_field")
         # Assert
         with ctx:
-            resolve_forward_spec(path, port_field="bogus_port")
+            resolve_forward_spec(path, via="login.example.com", port_field="bogus_port")
 
 
 # EOF

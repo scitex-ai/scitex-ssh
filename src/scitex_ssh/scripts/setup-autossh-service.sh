@@ -59,7 +59,7 @@ usage() {
     echo "Usage: $0 -p PORT -b BASTION_SERVER -s SECRET_KEY_PATH [-h]"
     echo "  -p PORT              Port number for the tunnel (e.g., 5098; numbers above 1,000 are recommended)"
     echo "  -b BASTION_SERVER        Target server (e.g., user@hostname)"
-    echo "  -s SECRET_KEY_PATH   Path to the SSH private key (e.g., /home/<YOUR-USER-NAME>/.ssh/id_rsa)"
+    echo "  -s SECRET_KEY_PATH   Path to the SSH private key (e.g., ~/.ssh/id_rsa)"
     echo "  -h                   Display this help message"
     exit 1
 }
