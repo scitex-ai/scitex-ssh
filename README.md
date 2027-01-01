@@ -32,8 +32,8 @@
 
 | # | Problem | Solution |
 |---|---------|----------|
-| 1 | **Lab machines are behind NAT** -- collaborator can't `ssh lab-box` from the conference | **Persistent reverse tunnel** -- `scitex-ssh setup --port 8888 --bastion gw.example.com` installs an autossh systemd service; survives reboots + flaky networks |
-| 2 | **Manual `autossh` + systemd unit authoring is tedious** -- half the team never bothers | **One-line lifecycle** -- `setup` / `status` / `remove` commands handle the unit file, env vars, restart policy |
+| 1 | **Lab machines are behind NAT** -- collaborator can't `ssh lab-box` from the conference | **Persistent reverse tunnel** -- `scitex-ssh tunnel setup --port 8888 --bastion gw.example.com` installs an autossh systemd service; survives reboots + flaky networks |
+| 2 | **Manual `autossh` + systemd unit authoring is tedious** -- half the team never bothers | **One-line lifecycle** -- `tunnel setup`, `tunnel check-status`, and `tunnel remove` handle the unit file, env vars, and restart policy |
 
 ## Architecture
 
@@ -316,7 +316,7 @@ sequenceDiagram
     participant Bas as Bastion Server<br/>(public IP)
     participant Cli as Remote Client
 
-    Lab->>Sys: scitex-ssh setup -p 2222 -b user@bastion -s ~/.ssh/id_rsa
+    Lab->>Sys: scitex-ssh tunnel setup -p 2222 -b user@bastion -s ~/.ssh/id_rsa
     Sys->>Sys: write autossh-tunnel-2222.service
     Sys->>Bas: autossh -R 2222:localhost:22 (reverse tunnel)
     Note over Sys,Bas: Tunnel persistent — survives reboots & flaky links
@@ -327,12 +327,15 @@ sequenceDiagram
 
 <p align="center"><sub><b>Figure 2.</b> Demo flow. One <code>setup</code> call installs a persistent autossh systemd unit; remote clients then reach the NAT-bound lab workstation via <code>ssh -p 2222 bastion</code>.</sub></p>
 
+Persistent setup and removal require the local host to be allowed by the
+tunnel policy in `$SCITEX_SSH_CONFIG` or `~/.scitex/ssh/config.yaml`.
+
 ```bash
 # On the lab workstation (one-time, requires sudo):
-$ scitex-ssh setup -p 2222 -b user@bastion.example.com -s ~/.ssh/id_rsa
+$ scitex-ssh tunnel setup -p 2222 -b user@bastion.example.com -s ~/.ssh/id_rsa
 [ok] systemd unit autossh-tunnel-2222.service installed and started
 
-$ scitex-ssh status -p 2222
+$ scitex-ssh tunnel check-status -p 2222
 autossh-tunnel-2222.service — active (running)
 
 # From any remote client:
