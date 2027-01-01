@@ -93,7 +93,12 @@ def resolve_forward_spec(
                 f"discovery file missing port field {port_field!r} "
                 f"(and no --remote-port given)"
             )
-        rport = int(data[port_field])
+        try:
+            rport = int(data[port_field])
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise DiscoveryError(
+                f"discovery file port field {port_field!r} must contain a port number"
+            ) from exc
 
     lport = int(local_port) if local_port is not None else rport
 
