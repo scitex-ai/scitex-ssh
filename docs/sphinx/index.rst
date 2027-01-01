@@ -75,9 +75,9 @@ CLI:
 
 .. code-block:: bash
 
-    scitex-ssh setup -p 2222 -b user@bastion.example.com -s ~/.ssh/id_rsa
-    scitex-ssh status
-    scitex-ssh remove -p 2222
+    scitex-ssh tunnel setup -p 2222 -b user@bastion.example.com -s ~/.ssh/id_rsa
+    scitex-ssh tunnel check-status
+    scitex-ssh tunnel remove -p 2222
 
 Indices and tables
 ==================

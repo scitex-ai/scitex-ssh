@@ -5,7 +5,7 @@
 set -euo pipefail
 
 echo "=== Checking tunnel status via CLI ==="
-scitex-ssh status || echo "No active tunnels found."
+scitex-ssh tunnel check-status
 
 echo ""
 echo "=== Checking tunnel status via Python API ==="
