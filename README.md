@@ -46,15 +46,15 @@
 │  │ autossh-tunnel-{port}.service    │   │     │                      │     │                  │
 │  │   ┌──────────────────────────┐   │   │     │  ┌────────────────┐  │     │                  │
 │  │   │ autossh                  │   │   │     │  │ sshd listening │  │     │                  │
-│  │   │ (auto-reconnect daemon)  │───┼───┼─────┼──│ on port {port} │──┼─────│  ssh -p {port}   │
-│  │   │                          │   │   │     │  │                │  │     │  bastion-server  │
+│  │   │ (auto-reconnect daemon)  │───┼───┼─────┼──│ on port {port} │──┼─────│  ssh -J bastion  │
+│  │   │                          │   │   │     │  │                │  │     │  to localhost    │
 │  │   └──────────────────────────┘   │   │     │  └────────────────┘  │     │                  │
 │  └──────────────────────────────────┘   │     │                      │     │                  │
 │                                         │     │                      │     │                  │
 │  localhost:22 (SSH server)              │     │                      │     │                  │
 └─────────────────────────────────────────┘     └──────────────────────┘     └──────────────────┘
           ────── reverse tunnel ──────►               ◄─── SSH connection ───
-     -R {port}:localhost:22 bastion-server         ssh -p {port} bastion-server
+     -R {port}:localhost:22 bastion-server         ssh -J bastion -p {port} localhost
 ```
 
 <p align="center"><sub><b>Figure 1.</b> Architecture overview. The lab workstation initiates a reverse SSH tunnel to the bastion server. The remote client connects to the bastion server, which forwards the connection back through the tunnel to the lab workstation.</sub></p>
@@ -67,7 +67,7 @@
 1. **`setup`** (requires **sudo**) writes a systemd unit file at `/etc/systemd/system/autossh-tunnel-{port}.service` that runs autossh with the reverse tunnel flag (`-R {port}:localhost:22`). The service is enabled (starts on boot) and started immediately.
 2. **autossh** monitors the SSH connection and automatically re-establishes it if the connection drops — network interruptions, server reboots, or SSH timeouts are handled transparently.
 3. **systemd** ensures the service survives host reboots (`WantedBy=multi-user.target`) and restarts on process failure (`Restart=always`, `RestartSec=3`).
-4. A remote client connects to the bastion server on the forwarded port, and the connection is routed back through the tunnel to the lab workstation's SSH server (port 22).
+4. A remote client uses the bastion as a jump host to reach the forwarded port on the bastion's loopback interface. The reverse tunnel carries the connection to the workstation's SSH server (port 22).
 
 | Operation | What it does |
 |-----------|-------------|
@@ -320,15 +320,18 @@ sequenceDiagram
     Sys->>Sys: write autossh-tunnel-2222.service
     Sys->>Bas: autossh -R 2222:localhost:22 (reverse tunnel)
     Note over Sys,Bas: Tunnel persistent — survives reboots & flaky links
-    Cli->>Bas: ssh -p 2222 user@bastion
+    Cli->>Bas: ssh -J user@bastion -p 2222 lab-user@localhost
     Bas->>Lab: forward via reverse tunnel
     Lab-->>Cli: SSH session established
 ```
 
-<p align="center"><sub><b>Figure 2.</b> Demo flow. One <code>setup</code> call installs a persistent autossh systemd unit; remote clients then reach the NAT-bound lab workstation via <code>ssh -p 2222 bastion</code>.</sub></p>
+<p align="center"><sub><b>Figure 2.</b> Demo flow. One <code>setup</code> call installs a persistent autossh systemd unit. Remote clients reach the workstation through the bastion.</sub></p>
 
 Persistent setup and removal require the local host to be allowed by the
 tunnel policy in `$SCITEX_SSH_CONFIG` or `~/.scitex/ssh/config.yaml`.
+OpenSSH binds the reverse port to the bastion's loopback interface by default.
+The jump host must permit TCP forwarding to that port. Use your bastion account
+for the jump and your lab account for the final login.
 
 ```bash
 # On the lab workstation (one-time, requires sudo):
@@ -339,7 +342,7 @@ $ scitex-ssh tunnel check-status -p 2222
 autossh-tunnel-2222.service — active (running)
 
 # From any remote client:
-$ ssh -p 2222 user@bastion.example.com
+$ ssh -J user@bastion.example.com -p 2222 lab-user@localhost
 # → reaches the lab workstation through the reverse tunnel
 ```
 

@@ -25,8 +25,9 @@ The Solution: Reverse SSH Tunnels
 
 A **reverse tunnel** inverts the connection direction. Instead of the client connecting
 to the workstation, the workstation connects *outward* to a publicly reachable **bastion
-server** and opens a listening port there. When a client connects to that port on the
-bastion, the traffic is forwarded back through the existing tunnel to the workstation.
+server** and opens a listening port there. By default OpenSSH listens on the bastion's
+loopback interface. A client can reach that port through the bastion with SSH jump
+forwarding. The reverse tunnel then carries the connection to the workstation.
 
 .. code-block:: text
 
@@ -56,14 +57,21 @@ bastion, the traffic is forwarded back through the existing tunnel to the workst
     │  forwards to tunnel → workstation:22     │
     └──────────────────────┬───────────────────┘
                            │
-                           │  ssh -p {port} bastion-server
+                           │  ssh through the bastion
                            │
     ┌──────────────────────┴───────────────────┐
     │  Remote Client (researcher laptop)       │
     │                                          │
-    │  ssh -p {port} user@bastion-server       │
+    │  reach the bastion's localhost port     │
     │  → routed through tunnel to workstation  │
     └──────────────────────────────────────────┘
+
+.. code-block:: bash
+
+    ssh -J user@bastion.example.com -p 2222 lab-user@localhost
+
+Use your bastion account for the jump and your workstation account for the final
+login.
 
 Persistence via systemd and autossh
 ------------------------------------
@@ -179,10 +187,9 @@ Prerequisites
 
 - **autossh**: Must be installed on the host (``sudo apt install autossh``).
 - **SSH key pair**: Public key must be authorized on the bastion server (``~/.ssh/authorized_keys``).
-- **Bastion server**: Any machine with a public IP and an SSH server (``sshd``).
-  The bastion must have ``GatewayPorts yes`` or ``GatewayPorts clientspecified``
-  in ``/etc/ssh/sshd_config`` if you want the forwarded port to be accessible from
-  machines other than the bastion itself.
+- **Bastion server**: A reachable SSH server (``sshd``) that permits reverse TCP
+  forwarding for the workstation and TCP forwarding to the reverse port for the
+  jump account.
 - **sudo access**: Required on the lab workstation to write systemd unit files
   in ``/etc/systemd/system/`` and run ``systemctl``.
 
