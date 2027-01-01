@@ -271,7 +271,7 @@ AI agents can manage tunnels autonomously.
 scitex-ssh mcp start
 ```
 
-> **[Full MCP specification](https://scitex-ssh.readthedocs.io/en/latest/api/scitex_ssh._mcp.html)** · run `scitex-ssh mcp list-tools` for the live registry.
+> **[MCP tool parameters](https://github.com/scitex-ai/scitex-ssh/blob/main/src/scitex_ssh/_skills/scitex-ssh/11_mcp-tools-for-ai-agents.md)** · run `scitex-ssh mcp list-tools` for the live registry.
 
 </details>
 
