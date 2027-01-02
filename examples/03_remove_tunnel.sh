@@ -28,10 +28,10 @@ if [ -z "${PORT:-}" ]; then
 fi
 
 echo "=== Removing tunnel on port $PORT ==="
-scitex-ssh remove -p "$PORT"
+scitex-ssh tunnel remove -p "$PORT"
 
 echo ""
 echo "=== Verifying ==="
-scitex-ssh status || echo "No active tunnels."
+scitex-ssh tunnel check-status
 
 # EOF

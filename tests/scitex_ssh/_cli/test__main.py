@@ -558,6 +558,30 @@ class TestTunnelForward:
         # Assert
         assert result.exit_code == 1
 
+    def test_invalid_discovery_port_reports_the_field(self, tmp_path):
+        # Arrange
+        runner = CliRunner()
+        discovery = tmp_path / "endpoint.json"
+        discovery.write_text(
+            json.dumps({"node": "compute.example.com", "litellm_port": None})
+        )
+        # Act
+        result = runner.invoke(
+            main,
+            [
+                "tunnel",
+                "forward",
+                "--discovery",
+                str(discovery),
+                "--via",
+                "login.example.com",
+                "--dry-run",
+            ],
+        )
+        # Assert
+        assert result.output == (
+            "ERROR: discovery file port field 'litellm_port' must contain a port number\n"
+        )
 
     def test_missing_via_rejects_discovery(self, tmp_path):
         # Arrange

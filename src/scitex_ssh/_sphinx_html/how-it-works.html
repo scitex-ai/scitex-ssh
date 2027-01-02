@@ -165,8 +165,9 @@ A standard SSH connection from a remote client to a lab workstation fails becaus
 <h2>The Solution: Reverse SSH Tunnels<a class="headerlink" href="#the-solution-reverse-ssh-tunnels" title="Link to this heading"></a></h2>
 <p>A <strong>reverse tunnel</strong> inverts the connection direction. Instead of the client connecting
 to the workstation, the workstation connects <em>outward</em> to a publicly reachable <strong>bastion
-server</strong> and opens a listening port there. When a client connects to that port on the
-bastion, the traffic is forwarded back through the existing tunnel to the workstation.</p>
+server</strong> and opens a listening port there. By default OpenSSH listens on the bastion’s
+loopback interface. A client can reach that port through the bastion with SSH jump
+forwarding. The reverse tunnel then carries the connection to the workstation.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>┌─────────────────────────────────────────┐
 │  Lab Workstation (behind NAT/firewall)  │
 │                                         │
@@ -193,16 +194,21 @@ bastion, the traffic is forwarded back through the existing tunnel to the workst
 │  forwards to tunnel → workstation:22     │
 └──────────────────────┬───────────────────┘
                        │
-                       │  ssh -p {port} bastion-server
+                       │  ssh through the bastion
                        │
 ┌──────────────────────┴───────────────────┐
 │  Remote Client (researcher laptop)       │
 │                                          │
-│  ssh -p {port} user@bastion-server       │
+│  reach the bastion's localhost port     │
 │  → routed through tunnel to workstation  │
 └──────────────────────────────────────────┘
 </pre></div>
 </div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh<span class="w"> </span>-J<span class="w"> </span>user@bastion.example.com<span class="w"> </span>-p<span class="w"> </span><span class="m">2222</span><span class="w"> </span>lab-user@localhost
+</pre></div>
+</div>
+<p>Use your bastion account for the jump and your workstation account for the final
+login.</p>
 </section>
 <section id="persistence-via-systemd-and-autossh">
 <h2>Persistence via systemd and autossh<a class="headerlink" href="#persistence-via-systemd-and-autossh" title="Link to this heading"></a></h2>
@@ -327,10 +333,9 @@ environment variables:</p>
 <ul class="simple">
 <li><p><strong>autossh</strong>: Must be installed on the host (<code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">autossh</span></code>).</p></li>
 <li><p><strong>SSH key pair</strong>: Public key must be authorized on the bastion server (<code class="docutils literal notranslate"><span class="pre">~/.ssh/authorized_keys</span></code>).</p></li>
-<li><p><strong>Bastion server</strong>: Any machine with a public IP and an SSH server (<code class="docutils literal notranslate"><span class="pre">sshd</span></code>).
-The bastion must have <code class="docutils literal notranslate"><span class="pre">GatewayPorts</span> <span class="pre">yes</span></code> or <code class="docutils literal notranslate"><span class="pre">GatewayPorts</span> <span class="pre">clientspecified</span></code>
-in <code class="docutils literal notranslate"><span class="pre">/etc/ssh/sshd_config</span></code> if you want the forwarded port to be accessible from
-machines other than the bastion itself.</p></li>
+<li><p><strong>Bastion server</strong>: A reachable SSH server (<code class="docutils literal notranslate"><span class="pre">sshd</span></code>) that permits reverse TCP
+forwarding for the workstation and TCP forwarding to the reverse port for the
+jump account.</p></li>
 <li><p><strong>sudo access</strong>: Required on the lab workstation to write systemd unit files
 in <code class="docutils literal notranslate"><span class="pre">/etc/systemd/system/</span></code> and run <code class="docutils literal notranslate"><span class="pre">systemctl</span></code>.</p></li>
 </ul>

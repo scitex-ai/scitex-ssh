@@ -243,9 +243,9 @@ server on the forwarded port, and the connection is routed back through the tunn
 </pre></div>
 </div>
 <p>CLI:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>scitex-ssh<span class="w"> </span>setup<span class="w"> </span>-p<span class="w"> </span><span class="m">2222</span><span class="w"> </span>-b<span class="w"> </span>user@bastion.example.com<span class="w"> </span>-s<span class="w"> </span>~/.ssh/id_rsa
-scitex-ssh<span class="w"> </span>status
-scitex-ssh<span class="w"> </span>remove<span class="w"> </span>-p<span class="w"> </span><span class="m">2222</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>scitex-ssh<span class="w"> </span>tunnel<span class="w"> </span>setup<span class="w"> </span>-p<span class="w"> </span><span class="m">2222</span><span class="w"> </span>-b<span class="w"> </span>user@bastion.example.com<span class="w"> </span>-s<span class="w"> </span>~/.ssh/id_rsa
+scitex-ssh<span class="w"> </span>tunnel<span class="w"> </span>check-status
+scitex-ssh<span class="w"> </span>tunnel<span class="w"> </span>remove<span class="w"> </span>-p<span class="w"> </span><span class="m">2222</span>
 </pre></div>
 </div>
 </section>

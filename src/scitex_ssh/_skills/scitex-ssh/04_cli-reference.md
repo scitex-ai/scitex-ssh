@@ -1,7 +1,7 @@
 ---
 description: |
   [TOPIC] scitex-ssh CLI Reference
-  [DETAILS] Top-level subcommands of `scitex-ssh` — exec, copy, sync, probe, attach, tunnel (setup/check-status/remove), mcp, list-python-apis.
+  [DETAILS] Top-level subcommands of `scitex-ssh` — exec, copy, sync, probe, attach, tunnel (setup/check-status/remove/forward), mcp, list-python-apis.
 tags: [scitex-ssh-cli-reference]
 ---
 
@@ -49,6 +49,7 @@ scitex-ssh attach user@host
 | `tunnel setup`          | Install autossh systemd unit (reverse tunnel)        |
 | `tunnel check-status`   | Show one or all installed tunnels                    |
 | `tunnel remove`         | Stop + uninstall a tunnel by port                    |
+| `tunnel forward`        | Forward a local port to a service named in a JSON file |
 
 Backward-compat shortcuts at the top level (`scitex-ssh setup-tunnel /
 scitex-ssh show-status / scitex-ssh remove-tunnel`) are still accepted
@@ -61,6 +62,24 @@ scitex-ssh tunnel check-status
 scitex-ssh tunnel check-status --port 22
 scitex-ssh tunnel remove --port 22
 ```
+
+### Forward to a service on a compute node
+
+Suppose a job writes its current hostname to `endpoint.json` and serves results
+on port 8080. The hostname must be reachable from your SSH login host.
+
+```json
+{"node": "compute.example.com"}
+```
+
+```bash
+scitex-ssh tunnel forward --discovery endpoint.json --via login.example.com \
+    --remote-port 8080 --local-port 8888
+```
+
+Open `http://127.0.0.1:8888` while the command runs. Each start reads the file
+again, so you can restart the same command when a new job writes a different
+hostname. Add `--dry-run` to print the OpenSSH command without connecting.
 
 ## Integration
 
